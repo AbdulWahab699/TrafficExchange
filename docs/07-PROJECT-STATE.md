@@ -80,3 +80,69 @@ unconfirmed. Simulation reachability has not been measured.
 
 Verify the local commit and clean Git status from the finalization report.
 Wait for explicit authorization before planning M02. No push authorized.
+
+## M02 knowledge base and blackboard accepted | 19 December 2026
+
+The verified parent is d0cac4aec2824752eb6128130781801113daf058 on main.
+See the external finalization report for the resulting commit and Git status.
+
+The four modules retain 100, 140, 90 and 80 rules. Thirty records changed
+to correct infeasible green and credit cells and partial metering. The new
+Python components validate rules, publish immutable revisions under one
+worker and preserve scoped fact provenance. Runtime revision 1 is ignored
+by Git. All 410 initial rules are enabled.
+
+### Windows evidence
+
+- M02-20261219-180313-605.log recorded 530 passing pytest cases before repair.
+  The static knowledge audit produced 410 local input examples.
+- M02-R-20261219-181226-756.log reproduced and fixed absent ambulance ETA
+  and impossible queue/wait combinations. The joint integrity test and 18
+  focused regressions passed. The full suite was not rerun after repair.
+- Ruff, mypy, pip check and npm typecheck, lint, formatting, test and build
+  passed. The original eight source files and runtime revision were preserved.
+
+Simulation reachability, instructor counting and the separate TrafficMind.md
+review remain open. No inference runtime was implemented. Await commit
+verification and explicit M03 planning authorization. No push authorized.
+
+### Changed paths
+
+- .gitignore
+- README.md
+- backend/app/blackboard/__init__.py
+- backend/app/blackboard/contracts.py
+- backend/app/blackboard/memory.py
+- backend/app/blackboard/provenance.py
+- backend/app/knowledge/__init__.py
+- backend/app/knowledge/audit.py
+- backend/app/knowledge/bands.py
+- backend/app/knowledge/contracts.py
+- backend/app/knowledge/dependencies.py
+- backend/app/knowledge/errors.py
+- backend/app/knowledge/persistence.py
+- backend/app/knowledge/registry.py
+- backend/app/knowledge/repository.py
+- backend/app/knowledge/service.py
+- backend/app/knowledge/validation.py
+- backend/knowledge/emergency_management.json
+- backend/knowledge/incident_management.json
+- backend/knowledge/signal_management.json
+- backend/knowledge/traffic_analysis.json
+- backend/tests/conftest.py
+- backend/tests/test_bands.py
+- backend/tests/test_blackboard.py
+- backend/tests/test_dependencies.py
+- backend/tests/test_fact_registry.py
+- backend/tests/test_joint_integrity.py
+- backend/tests/test_knowledge_service.py
+- backend/tests/test_persistence.py
+- backend/tests/test_provenance.py
+- backend/tests/test_repository.py
+- backend/tests/test_rule_schema.py
+- backend/tests/test_rule_validation.py
+- backend/tests/test_seed_corrections.py
+- backend/tests/test_seed_integrity.py
+- backend/tools/audit_knowledge.py
+- backend/tools/initialize_knowledge.py
+- docs/07-PROJECT-STATE.md

@@ -1,0 +1,2667 @@
+[
+  {
+    "id": "R331",
+    "name": "Classify partial closure",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 84,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incident",
+        "operator": "==",
+        "value": "PARTIAL"
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "road_status",
+        "value": "RESTRICTED"
+      }
+    ],
+    "explanation": "Classify partial closure | incident==PARTIAL -> road_status=RESTRICTED"
+  },
+  {
+    "id": "R332",
+    "name": "Restricted headway 1.1",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 78,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incident",
+        "operator": "==",
+        "value": "PARTIAL"
+      },
+      {
+        "fact": "queue_length_b4",
+        "operator": "==",
+        "value": 0
+      },
+      {
+        "fact": "free_slots_b6",
+        "operator": "==",
+        "value": 0
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "headway_s",
+        "value": 5
+      }
+    ],
+    "explanation": "Restricted headway 1.1 | incident==PARTIAL & queue_length_b4==0 & free_slots_b6==0 -> headway_s=5"
+  },
+  {
+    "id": "R333",
+    "name": "Restricted headway 1.2",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 78,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incident",
+        "operator": "==",
+        "value": "PARTIAL"
+      },
+      {
+        "fact": "queue_length_b4",
+        "operator": "==",
+        "value": 0
+      },
+      {
+        "fact": "free_slots_b6",
+        "operator": "==",
+        "value": 1
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "headway_s",
+        "value": 4
+      }
+    ],
+    "explanation": "Restricted headway 1.2 | incident==PARTIAL & queue_length_b4==0 & free_slots_b6==1 -> headway_s=4"
+  },
+  {
+    "id": "R334",
+    "name": "Restricted headway 1.3",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 78,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incident",
+        "operator": "==",
+        "value": "PARTIAL"
+      },
+      {
+        "fact": "queue_length_b4",
+        "operator": "==",
+        "value": 0
+      },
+      {
+        "fact": "free_slots_b6",
+        "operator": "==",
+        "value": 2
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "headway_s",
+        "value": 3
+      }
+    ],
+    "explanation": "Restricted headway 1.3 | incident==PARTIAL & queue_length_b4==0 & free_slots_b6==2 -> headway_s=3"
+  },
+  {
+    "id": "R335",
+    "name": "Restricted headway 1.4",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 78,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incident",
+        "operator": "==",
+        "value": "PARTIAL"
+      },
+      {
+        "fact": "queue_length_b4",
+        "operator": "==",
+        "value": 0
+      },
+      {
+        "fact": "free_slots_b6",
+        "operator": "==",
+        "value": 3
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "headway_s",
+        "value": 2
+      }
+    ],
+    "explanation": "Restricted headway 1.4 | incident==PARTIAL & queue_length_b4==0 & free_slots_b6==3 -> headway_s=2"
+  },
+  {
+    "id": "R336",
+    "name": "Restricted headway minimum 336",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 78,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incident",
+        "operator": "==",
+        "value": "PARTIAL"
+      },
+      {
+        "fact": "queue_length_b4",
+        "operator": "==",
+        "value": 0
+      },
+      {
+        "fact": "free_slots_b6",
+        "operator": "==",
+        "value": 4
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "headway_s",
+        "value": 2
+      }
+    ],
+    "explanation": "Restricted headway minimum 336 | incident==PARTIAL & queue_length_b4==0 & free_slots_b6==4 -> headway_s=2"
+  },
+  {
+    "id": "R337",
+    "name": "Restricted headway minimum 337",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 78,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incident",
+        "operator": "==",
+        "value": "PARTIAL"
+      },
+      {
+        "fact": "queue_length_b4",
+        "operator": "==",
+        "value": 0
+      },
+      {
+        "fact": "free_slots_b6",
+        "operator": "==",
+        "value": 5
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "headway_s",
+        "value": 2
+      }
+    ],
+    "explanation": "Restricted headway minimum 337 | incident==PARTIAL & queue_length_b4==0 & free_slots_b6==5 -> headway_s=2"
+  },
+  {
+    "id": "R338",
+    "name": "Restricted headway 2.1",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 78,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incident",
+        "operator": "==",
+        "value": "PARTIAL"
+      },
+      {
+        "fact": "queue_length_b4",
+        "operator": "==",
+        "value": 1
+      },
+      {
+        "fact": "free_slots_b6",
+        "operator": "==",
+        "value": 0
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "headway_s",
+        "value": 6
+      }
+    ],
+    "explanation": "Restricted headway 2.1 | incident==PARTIAL & queue_length_b4==1 & free_slots_b6==0 -> headway_s=6"
+  },
+  {
+    "id": "R339",
+    "name": "Restricted headway 2.2",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 78,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incident",
+        "operator": "==",
+        "value": "PARTIAL"
+      },
+      {
+        "fact": "queue_length_b4",
+        "operator": "==",
+        "value": 1
+      },
+      {
+        "fact": "free_slots_b6",
+        "operator": "==",
+        "value": 1
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "headway_s",
+        "value": 5
+      }
+    ],
+    "explanation": "Restricted headway 2.2 | incident==PARTIAL & queue_length_b4==1 & free_slots_b6==1 -> headway_s=5"
+  },
+  {
+    "id": "R340",
+    "name": "Restricted headway 2.3",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 78,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incident",
+        "operator": "==",
+        "value": "PARTIAL"
+      },
+      {
+        "fact": "queue_length_b4",
+        "operator": "==",
+        "value": 1
+      },
+      {
+        "fact": "free_slots_b6",
+        "operator": "==",
+        "value": 2
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "headway_s",
+        "value": 4
+      }
+    ],
+    "explanation": "Restricted headway 2.3 | incident==PARTIAL & queue_length_b4==1 & free_slots_b6==2 -> headway_s=4"
+  },
+  {
+    "id": "R341",
+    "name": "Restricted headway 2.4",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 78,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incident",
+        "operator": "==",
+        "value": "PARTIAL"
+      },
+      {
+        "fact": "queue_length_b4",
+        "operator": "==",
+        "value": 1
+      },
+      {
+        "fact": "free_slots_b6",
+        "operator": "==",
+        "value": 3
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "headway_s",
+        "value": 3
+      }
+    ],
+    "explanation": "Restricted headway 2.4 | incident==PARTIAL & queue_length_b4==1 & free_slots_b6==3 -> headway_s=3"
+  },
+  {
+    "id": "R342",
+    "name": "Restricted headway 2.5",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 78,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incident",
+        "operator": "==",
+        "value": "PARTIAL"
+      },
+      {
+        "fact": "queue_length_b4",
+        "operator": "==",
+        "value": 1
+      },
+      {
+        "fact": "free_slots_b6",
+        "operator": "==",
+        "value": 4
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "headway_s",
+        "value": 2
+      }
+    ],
+    "explanation": "Restricted headway 2.5 | incident==PARTIAL & queue_length_b4==1 & free_slots_b6==4 -> headway_s=2"
+  },
+  {
+    "id": "R343",
+    "name": "Restricted headway minimum 343",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 78,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incident",
+        "operator": "==",
+        "value": "PARTIAL"
+      },
+      {
+        "fact": "queue_length_b4",
+        "operator": "==",
+        "value": 1
+      },
+      {
+        "fact": "free_slots_b6",
+        "operator": "==",
+        "value": 5
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "headway_s",
+        "value": 2
+      }
+    ],
+    "explanation": "Restricted headway minimum 343 | incident==PARTIAL & queue_length_b4==1 & free_slots_b6==5 -> headway_s=2"
+  },
+  {
+    "id": "R344",
+    "name": "Restricted headway 3.1",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 78,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incident",
+        "operator": "==",
+        "value": "PARTIAL"
+      },
+      {
+        "fact": "queue_length_b4",
+        "operator": "==",
+        "value": 2
+      },
+      {
+        "fact": "free_slots_b6",
+        "operator": "==",
+        "value": 0
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "headway_s",
+        "value": 7
+      }
+    ],
+    "explanation": "Restricted headway 3.1 | incident==PARTIAL & queue_length_b4==2 & free_slots_b6==0 -> headway_s=7"
+  },
+  {
+    "id": "R345",
+    "name": "Restricted headway 3.2",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 78,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incident",
+        "operator": "==",
+        "value": "PARTIAL"
+      },
+      {
+        "fact": "queue_length_b4",
+        "operator": "==",
+        "value": 2
+      },
+      {
+        "fact": "free_slots_b6",
+        "operator": "==",
+        "value": 1
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "headway_s",
+        "value": 6
+      }
+    ],
+    "explanation": "Restricted headway 3.2 | incident==PARTIAL & queue_length_b4==2 & free_slots_b6==1 -> headway_s=6"
+  },
+  {
+    "id": "R346",
+    "name": "Restricted headway 3.3",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 78,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incident",
+        "operator": "==",
+        "value": "PARTIAL"
+      },
+      {
+        "fact": "queue_length_b4",
+        "operator": "==",
+        "value": 2
+      },
+      {
+        "fact": "free_slots_b6",
+        "operator": "==",
+        "value": 2
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "headway_s",
+        "value": 5
+      }
+    ],
+    "explanation": "Restricted headway 3.3 | incident==PARTIAL & queue_length_b4==2 & free_slots_b6==2 -> headway_s=5"
+  },
+  {
+    "id": "R347",
+    "name": "Restricted headway 3.4",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 78,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incident",
+        "operator": "==",
+        "value": "PARTIAL"
+      },
+      {
+        "fact": "queue_length_b4",
+        "operator": "==",
+        "value": 2
+      },
+      {
+        "fact": "free_slots_b6",
+        "operator": "==",
+        "value": 3
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "headway_s",
+        "value": 4
+      }
+    ],
+    "explanation": "Restricted headway 3.4 | incident==PARTIAL & queue_length_b4==2 & free_slots_b6==3 -> headway_s=4"
+  },
+  {
+    "id": "R348",
+    "name": "Restricted headway 3.5",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 78,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incident",
+        "operator": "==",
+        "value": "PARTIAL"
+      },
+      {
+        "fact": "queue_length_b4",
+        "operator": "==",
+        "value": 2
+      },
+      {
+        "fact": "free_slots_b6",
+        "operator": "==",
+        "value": 4
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "headway_s",
+        "value": 3
+      }
+    ],
+    "explanation": "Restricted headway 3.5 | incident==PARTIAL & queue_length_b4==2 & free_slots_b6==4 -> headway_s=3"
+  },
+  {
+    "id": "R349",
+    "name": "Restricted headway 3.6",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 78,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incident",
+        "operator": "==",
+        "value": "PARTIAL"
+      },
+      {
+        "fact": "queue_length_b4",
+        "operator": "==",
+        "value": 2
+      },
+      {
+        "fact": "free_slots_b6",
+        "operator": "==",
+        "value": 5
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "headway_s",
+        "value": 2
+      }
+    ],
+    "explanation": "Restricted headway 3.6 | incident==PARTIAL & queue_length_b4==2 & free_slots_b6==5 -> headway_s=2"
+  },
+  {
+    "id": "R350",
+    "name": "Restricted headway 4.1",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 78,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incident",
+        "operator": "==",
+        "value": "PARTIAL"
+      },
+      {
+        "fact": "queue_length_b4",
+        "operator": "==",
+        "value": 3
+      },
+      {
+        "fact": "free_slots_b6",
+        "operator": "==",
+        "value": 0
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "headway_s",
+        "value": 8
+      }
+    ],
+    "explanation": "Restricted headway 4.1 | incident==PARTIAL & queue_length_b4==3 & free_slots_b6==0 -> headway_s=8"
+  },
+  {
+    "id": "R351",
+    "name": "Road closure",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 85,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incident",
+        "operator": "==",
+        "value": "FULL"
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "road_status",
+        "value": "CLOSED"
+      }
+    ],
+    "explanation": "Road closure | incident==FULL -> road_status=CLOSED"
+  },
+  {
+    "id": "R352",
+    "name": "Stop closed entry",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 97,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "road_status",
+        "operator": "==",
+        "value": "CLOSED"
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "entry",
+        "value": "STOP"
+      }
+    ],
+    "explanation": "Stop closed entry | road_status==CLOSED -> entry=STOP"
+  },
+  {
+    "id": "R353",
+    "name": "Meter restricted entry",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 84,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "road_status",
+        "operator": "==",
+        "value": "RESTRICTED"
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "entry",
+        "value": "METER"
+      }
+    ],
+    "explanation": "Meter restricted entry | road_status==RESTRICTED -> entry=METER"
+  },
+  {
+    "id": "R354",
+    "name": "Restricted headway 4.2",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 78,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incident",
+        "operator": "==",
+        "value": "PARTIAL"
+      },
+      {
+        "fact": "queue_length_b4",
+        "operator": "==",
+        "value": 3
+      },
+      {
+        "fact": "free_slots_b6",
+        "operator": "==",
+        "value": 1
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "headway_s",
+        "value": 7
+      }
+    ],
+    "explanation": "Restricted headway 4.2 | incident==PARTIAL & queue_length_b4==3 & free_slots_b6==1 -> headway_s=7"
+  },
+  {
+    "id": "R355",
+    "name": "Restricted headway 4.3",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 78,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incident",
+        "operator": "==",
+        "value": "PARTIAL"
+      },
+      {
+        "fact": "queue_length_b4",
+        "operator": "==",
+        "value": 3
+      },
+      {
+        "fact": "free_slots_b6",
+        "operator": "==",
+        "value": 2
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "headway_s",
+        "value": 6
+      }
+    ],
+    "explanation": "Restricted headway 4.3 | incident==PARTIAL & queue_length_b4==3 & free_slots_b6==2 -> headway_s=6"
+  },
+  {
+    "id": "R356",
+    "name": "Restricted headway 4.4",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 78,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incident",
+        "operator": "==",
+        "value": "PARTIAL"
+      },
+      {
+        "fact": "queue_length_b4",
+        "operator": "==",
+        "value": 3
+      },
+      {
+        "fact": "free_slots_b6",
+        "operator": "==",
+        "value": 3
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "headway_s",
+        "value": 5
+      }
+    ],
+    "explanation": "Restricted headway 4.4 | incident==PARTIAL & queue_length_b4==3 & free_slots_b6==3 -> headway_s=5"
+  },
+  {
+    "id": "R357",
+    "name": "Restricted headway 4.5",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 78,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incident",
+        "operator": "==",
+        "value": "PARTIAL"
+      },
+      {
+        "fact": "queue_length_b4",
+        "operator": "==",
+        "value": 3
+      },
+      {
+        "fact": "free_slots_b6",
+        "operator": "==",
+        "value": 4
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "headway_s",
+        "value": 4
+      }
+    ],
+    "explanation": "Restricted headway 4.5 | incident==PARTIAL & queue_length_b4==3 & free_slots_b6==4 -> headway_s=4"
+  },
+  {
+    "id": "R358",
+    "name": "Restricted headway 4.6",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 78,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incident",
+        "operator": "==",
+        "value": "PARTIAL"
+      },
+      {
+        "fact": "queue_length_b4",
+        "operator": "==",
+        "value": 3
+      },
+      {
+        "fact": "free_slots_b6",
+        "operator": "==",
+        "value": 5
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "headway_s",
+        "value": 3
+      }
+    ],
+    "explanation": "Restricted headway 4.6 | incident==PARTIAL & queue_length_b4==3 & free_slots_b6==5 -> headway_s=3"
+  },
+  {
+    "id": "R359",
+    "name": "Closure warning 1.1",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 77,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incident",
+        "operator": "==",
+        "value": "FULL"
+      },
+      {
+        "fact": "incident_age_b4",
+        "operator": "==",
+        "value": 0
+      },
+      {
+        "fact": "queue_length_b6",
+        "operator": "==",
+        "value": 0
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "warning_score",
+        "value": 0
+      }
+    ],
+    "explanation": "Closure warning 1.1 | incident==FULL & incident_age_b4==0 & queue_length_b6==0 -> warning_score=0"
+  },
+  {
+    "id": "R360",
+    "name": "Closure warning 1.2",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 77,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incident",
+        "operator": "==",
+        "value": "FULL"
+      },
+      {
+        "fact": "incident_age_b4",
+        "operator": "==",
+        "value": 0
+      },
+      {
+        "fact": "queue_length_b6",
+        "operator": "==",
+        "value": 1
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "warning_score",
+        "value": 8
+      }
+    ],
+    "explanation": "Closure warning 1.2 | incident==FULL & incident_age_b4==0 & queue_length_b6==1 -> warning_score=8"
+  },
+  {
+    "id": "R361",
+    "name": "Closure warning 1.3",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 77,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incident",
+        "operator": "==",
+        "value": "FULL"
+      },
+      {
+        "fact": "incident_age_b4",
+        "operator": "==",
+        "value": 0
+      },
+      {
+        "fact": "queue_length_b6",
+        "operator": "==",
+        "value": 2
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "warning_score",
+        "value": 16
+      }
+    ],
+    "explanation": "Closure warning 1.3 | incident==FULL & incident_age_b4==0 & queue_length_b6==2 -> warning_score=16"
+  },
+  {
+    "id": "R362",
+    "name": "Closure warning 1.4",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 77,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incident",
+        "operator": "==",
+        "value": "FULL"
+      },
+      {
+        "fact": "incident_age_b4",
+        "operator": "==",
+        "value": 0
+      },
+      {
+        "fact": "queue_length_b6",
+        "operator": "==",
+        "value": 3
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "warning_score",
+        "value": 24
+      }
+    ],
+    "explanation": "Closure warning 1.4 | incident==FULL & incident_age_b4==0 & queue_length_b6==3 -> warning_score=24"
+  },
+  {
+    "id": "R363",
+    "name": "Closure warning 1.5",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 77,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incident",
+        "operator": "==",
+        "value": "FULL"
+      },
+      {
+        "fact": "incident_age_b4",
+        "operator": "==",
+        "value": 0
+      },
+      {
+        "fact": "queue_length_b6",
+        "operator": "==",
+        "value": 4
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "warning_score",
+        "value": 32
+      }
+    ],
+    "explanation": "Closure warning 1.5 | incident==FULL & incident_age_b4==0 & queue_length_b6==4 -> warning_score=32"
+  },
+  {
+    "id": "R364",
+    "name": "Closure warning 1.6",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 77,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incident",
+        "operator": "==",
+        "value": "FULL"
+      },
+      {
+        "fact": "incident_age_b4",
+        "operator": "==",
+        "value": 0
+      },
+      {
+        "fact": "queue_length_b6",
+        "operator": "==",
+        "value": 5
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "warning_score",
+        "value": 40
+      }
+    ],
+    "explanation": "Closure warning 1.6 | incident==FULL & incident_age_b4==0 & queue_length_b6==5 -> warning_score=40"
+  },
+  {
+    "id": "R365",
+    "name": "Closure warning 2.1",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 77,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incident",
+        "operator": "==",
+        "value": "FULL"
+      },
+      {
+        "fact": "incident_age_b4",
+        "operator": "==",
+        "value": 1
+      },
+      {
+        "fact": "queue_length_b6",
+        "operator": "==",
+        "value": 0
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "warning_score",
+        "value": 10
+      }
+    ],
+    "explanation": "Closure warning 2.1 | incident==FULL & incident_age_b4==1 & queue_length_b6==0 -> warning_score=10"
+  },
+  {
+    "id": "R366",
+    "name": "Partial blockage reroute",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 78,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "road_status",
+        "operator": "==",
+        "value": "RESTRICTED"
+      },
+      {
+        "fact": "alternate_open",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "queue_length",
+        "operator": ">=",
+        "value": 8
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "divert_new",
+        "value": true
+      }
+    ],
+    "explanation": "Partial blockage reroute | road_status==RESTRICTED & alternate_open==true & queue_length>=8 -> divert_new=true"
+  },
+  {
+    "id": "R367",
+    "name": "Closure warning 2.2",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 77,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incident",
+        "operator": "==",
+        "value": "FULL"
+      },
+      {
+        "fact": "incident_age_b4",
+        "operator": "==",
+        "value": 1
+      },
+      {
+        "fact": "queue_length_b6",
+        "operator": "==",
+        "value": 1
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "warning_score",
+        "value": 18
+      }
+    ],
+    "explanation": "Closure warning 2.2 | incident==FULL & incident_age_b4==1 & queue_length_b6==1 -> warning_score=18"
+  },
+  {
+    "id": "R368",
+    "name": "Closure warning 2.3",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 77,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incident",
+        "operator": "==",
+        "value": "FULL"
+      },
+      {
+        "fact": "incident_age_b4",
+        "operator": "==",
+        "value": 1
+      },
+      {
+        "fact": "queue_length_b6",
+        "operator": "==",
+        "value": 2
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "warning_score",
+        "value": 26
+      }
+    ],
+    "explanation": "Closure warning 2.3 | incident==FULL & incident_age_b4==1 & queue_length_b6==2 -> warning_score=26"
+  },
+  {
+    "id": "R369",
+    "name": "Closure warning 2.4",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 77,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incident",
+        "operator": "==",
+        "value": "FULL"
+      },
+      {
+        "fact": "incident_age_b4",
+        "operator": "==",
+        "value": 1
+      },
+      {
+        "fact": "queue_length_b6",
+        "operator": "==",
+        "value": 3
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "warning_score",
+        "value": 34
+      }
+    ],
+    "explanation": "Closure warning 2.4 | incident==FULL & incident_age_b4==1 & queue_length_b6==3 -> warning_score=34"
+  },
+  {
+    "id": "R370",
+    "name": "No alternative available",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 79,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "road_status",
+        "operator": "==",
+        "value": "CLOSED"
+      },
+      {
+        "fact": "alternate_open",
+        "operator": "==",
+        "value": false
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "spawn_hold",
+        "value": true
+      }
+    ],
+    "explanation": "No alternative available | road_status==CLOSED & alternate_open==false -> spawn_hold=true"
+  },
+  {
+    "id": "R371",
+    "name": "Closure warning 2.5",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 77,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incident",
+        "operator": "==",
+        "value": "FULL"
+      },
+      {
+        "fact": "incident_age_b4",
+        "operator": "==",
+        "value": 1
+      },
+      {
+        "fact": "queue_length_b6",
+        "operator": "==",
+        "value": 4
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "warning_score",
+        "value": 42
+      }
+    ],
+    "explanation": "Closure warning 2.5 | incident==FULL & incident_age_b4==1 & queue_length_b6==4 -> warning_score=42"
+  },
+  {
+    "id": "R372",
+    "name": "Closure warning 2.6",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 77,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incident",
+        "operator": "==",
+        "value": "FULL"
+      },
+      {
+        "fact": "incident_age_b4",
+        "operator": "==",
+        "value": 1
+      },
+      {
+        "fact": "queue_length_b6",
+        "operator": "==",
+        "value": 5
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "warning_score",
+        "value": 50
+      }
+    ],
+    "explanation": "Closure warning 2.6 | incident==FULL & incident_age_b4==1 & queue_length_b6==5 -> warning_score=50"
+  },
+  {
+    "id": "R373",
+    "name": "Closure warning 3.1",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 77,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incident",
+        "operator": "==",
+        "value": "FULL"
+      },
+      {
+        "fact": "incident_age_b4",
+        "operator": "==",
+        "value": 2
+      },
+      {
+        "fact": "queue_length_b6",
+        "operator": "==",
+        "value": 0
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "warning_score",
+        "value": 20
+      }
+    ],
+    "explanation": "Closure warning 3.1 | incident==FULL & incident_age_b4==2 & queue_length_b6==0 -> warning_score=20"
+  },
+  {
+    "id": "R374",
+    "name": "Closure warning 3.2",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 77,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incident",
+        "operator": "==",
+        "value": "FULL"
+      },
+      {
+        "fact": "incident_age_b4",
+        "operator": "==",
+        "value": 2
+      },
+      {
+        "fact": "queue_length_b6",
+        "operator": "==",
+        "value": 1
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "warning_score",
+        "value": 28
+      }
+    ],
+    "explanation": "Closure warning 3.2 | incident==FULL & incident_age_b4==2 & queue_length_b6==1 -> warning_score=28"
+  },
+  {
+    "id": "R375",
+    "name": "Closure warning 3.3",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 77,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incident",
+        "operator": "==",
+        "value": "FULL"
+      },
+      {
+        "fact": "incident_age_b4",
+        "operator": "==",
+        "value": 2
+      },
+      {
+        "fact": "queue_length_b6",
+        "operator": "==",
+        "value": 2
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "warning_score",
+        "value": 36
+      }
+    ],
+    "explanation": "Closure warning 3.3 | incident==FULL & incident_age_b4==2 & queue_length_b6==2 -> warning_score=36"
+  },
+  {
+    "id": "R376",
+    "name": "Closure warning 3.4",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 77,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incident",
+        "operator": "==",
+        "value": "FULL"
+      },
+      {
+        "fact": "incident_age_b4",
+        "operator": "==",
+        "value": 2
+      },
+      {
+        "fact": "queue_length_b6",
+        "operator": "==",
+        "value": 3
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "warning_score",
+        "value": 44
+      }
+    ],
+    "explanation": "Closure warning 3.4 | incident==FULL & incident_age_b4==2 & queue_length_b6==3 -> warning_score=44"
+  },
+  {
+    "id": "R377",
+    "name": "Closure warning 3.5",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 77,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incident",
+        "operator": "==",
+        "value": "FULL"
+      },
+      {
+        "fact": "incident_age_b4",
+        "operator": "==",
+        "value": 2
+      },
+      {
+        "fact": "queue_length_b6",
+        "operator": "==",
+        "value": 4
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "warning_score",
+        "value": 52
+      }
+    ],
+    "explanation": "Closure warning 3.5 | incident==FULL & incident_age_b4==2 & queue_length_b6==4 -> warning_score=52"
+  },
+  {
+    "id": "R378",
+    "name": "Closure warning 3.6",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 77,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incident",
+        "operator": "==",
+        "value": "FULL"
+      },
+      {
+        "fact": "incident_age_b4",
+        "operator": "==",
+        "value": 2
+      },
+      {
+        "fact": "queue_length_b6",
+        "operator": "==",
+        "value": 5
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "warning_score",
+        "value": 60
+      }
+    ],
+    "explanation": "Closure warning 3.6 | incident==FULL & incident_age_b4==2 & queue_length_b6==5 -> warning_score=60"
+  },
+  {
+    "id": "R379",
+    "name": "Closure warning 4.1",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 77,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incident",
+        "operator": "==",
+        "value": "FULL"
+      },
+      {
+        "fact": "incident_age_b4",
+        "operator": "==",
+        "value": 3
+      },
+      {
+        "fact": "queue_length_b6",
+        "operator": "==",
+        "value": 0
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "warning_score",
+        "value": 30
+      }
+    ],
+    "explanation": "Closure warning 4.1 | incident==FULL & incident_age_b4==3 & queue_length_b6==0 -> warning_score=30"
+  },
+  {
+    "id": "R380",
+    "name": "Closure warning 4.2",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 77,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incident",
+        "operator": "==",
+        "value": "FULL"
+      },
+      {
+        "fact": "incident_age_b4",
+        "operator": "==",
+        "value": 3
+      },
+      {
+        "fact": "queue_length_b6",
+        "operator": "==",
+        "value": 1
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "warning_score",
+        "value": 38
+      }
+    ],
+    "explanation": "Closure warning 4.2 | incident==FULL & incident_age_b4==3 & queue_length_b6==1 -> warning_score=38"
+  },
+  {
+    "id": "R381",
+    "name": "Closure warning 4.3",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 77,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incident",
+        "operator": "==",
+        "value": "FULL"
+      },
+      {
+        "fact": "incident_age_b4",
+        "operator": "==",
+        "value": 3
+      },
+      {
+        "fact": "queue_length_b6",
+        "operator": "==",
+        "value": 2
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "warning_score",
+        "value": 46
+      }
+    ],
+    "explanation": "Closure warning 4.3 | incident==FULL & incident_age_b4==3 & queue_length_b6==2 -> warning_score=46"
+  },
+  {
+    "id": "R382",
+    "name": "Closure warning 4.4",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 77,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incident",
+        "operator": "==",
+        "value": "FULL"
+      },
+      {
+        "fact": "incident_age_b4",
+        "operator": "==",
+        "value": 3
+      },
+      {
+        "fact": "queue_length_b6",
+        "operator": "==",
+        "value": 3
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "warning_score",
+        "value": 54
+      }
+    ],
+    "explanation": "Closure warning 4.4 | incident==FULL & incident_age_b4==3 & queue_length_b6==3 -> warning_score=54"
+  },
+  {
+    "id": "R383",
+    "name": "Closure warning 4.5",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 77,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incident",
+        "operator": "==",
+        "value": "FULL"
+      },
+      {
+        "fact": "incident_age_b4",
+        "operator": "==",
+        "value": 3
+      },
+      {
+        "fact": "queue_length_b6",
+        "operator": "==",
+        "value": 4
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "warning_score",
+        "value": 62
+      }
+    ],
+    "explanation": "Closure warning 4.5 | incident==FULL & incident_age_b4==3 & queue_length_b6==4 -> warning_score=62"
+  },
+  {
+    "id": "R384",
+    "name": "Closure warning 4.6",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 77,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incident",
+        "operator": "==",
+        "value": "FULL"
+      },
+      {
+        "fact": "incident_age_b4",
+        "operator": "==",
+        "value": 3
+      },
+      {
+        "fact": "queue_length_b6",
+        "operator": "==",
+        "value": 5
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "warning_score",
+        "value": 70
+      }
+    ],
+    "explanation": "Closure warning 4.6 | incident==FULL & incident_age_b4==3 & queue_length_b6==5 -> warning_score=70"
+  },
+  {
+    "id": "R385",
+    "name": "Recovery allowance 1.1",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 76,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "recovering",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "queue_length_b4",
+        "operator": "==",
+        "value": 0
+      },
+      {
+        "fact": "waiting_time_b6",
+        "operator": "==",
+        "value": 0
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "recovery_s",
+        "value": 2
+      }
+    ],
+    "explanation": "Recovery allowance 1.1 | recovering==true & queue_length_b4==0 & waiting_time_b6==0 -> recovery_s=2"
+  },
+  {
+    "id": "R386",
+    "name": "Recovery allowance 1.2",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 76,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "recovering",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "queue_length_b4",
+        "operator": "==",
+        "value": 0
+      },
+      {
+        "fact": "waiting_time_b6",
+        "operator": "==",
+        "value": 1
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "recovery_s",
+        "value": 3
+      }
+    ],
+    "explanation": "Recovery allowance 1.2 | recovering==true & queue_length_b4==0 & waiting_time_b6==1 -> recovery_s=3"
+  },
+  {
+    "id": "R387",
+    "name": "Recovery allowance 1.3",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 76,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "recovering",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "queue_length_b4",
+        "operator": "==",
+        "value": 0
+      },
+      {
+        "fact": "waiting_time_b6",
+        "operator": "==",
+        "value": 2
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "recovery_s",
+        "value": 4
+      }
+    ],
+    "explanation": "Recovery allowance 1.3 | recovering==true & queue_length_b4==0 & waiting_time_b6==2 -> recovery_s=4"
+  },
+  {
+    "id": "R388",
+    "name": "Recovery allowance 1.4",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 76,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "recovering",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "queue_length_b4",
+        "operator": "==",
+        "value": 0
+      },
+      {
+        "fact": "waiting_time_b6",
+        "operator": "==",
+        "value": 3
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "recovery_s",
+        "value": 5
+      }
+    ],
+    "explanation": "Recovery allowance 1.4 | recovering==true & queue_length_b4==0 & waiting_time_b6==3 -> recovery_s=5"
+  },
+  {
+    "id": "R389",
+    "name": "Recovery allowance 1.5",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 76,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "recovering",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "queue_length_b4",
+        "operator": "==",
+        "value": 0
+      },
+      {
+        "fact": "waiting_time_b6",
+        "operator": "==",
+        "value": 4
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "recovery_s",
+        "value": 6
+      }
+    ],
+    "explanation": "Recovery allowance 1.5 | recovering==true & queue_length_b4==0 & waiting_time_b6==4 -> recovery_s=6"
+  },
+  {
+    "id": "R390",
+    "name": "Recovery allowance 1.6",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 76,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "recovering",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "queue_length_b4",
+        "operator": "==",
+        "value": 0
+      },
+      {
+        "fact": "waiting_time_b6",
+        "operator": "==",
+        "value": 5
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "recovery_s",
+        "value": 7
+      }
+    ],
+    "explanation": "Recovery allowance 1.6 | recovering==true & queue_length_b4==0 & waiting_time_b6==5 -> recovery_s=7"
+  },
+  {
+    "id": "R391",
+    "name": "Start clearance recovery",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 80,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "just_cleared",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "queue_length",
+        "operator": ">",
+        "value": 0
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "start_recovery",
+        "value": true
+      }
+    ],
+    "explanation": "Start clearance recovery | just_cleared==true & queue_length>0 -> start_recovery=true"
+  },
+  {
+    "id": "R392",
+    "name": "Recovery allowance 2.1",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 76,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "recovering",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "queue_length_b4",
+        "operator": "==",
+        "value": 1
+      },
+      {
+        "fact": "waiting_time_b6",
+        "operator": "==",
+        "value": 0
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "recovery_s",
+        "value": 4
+      }
+    ],
+    "explanation": "Recovery allowance 2.1 | recovering==true & queue_length_b4==1 & waiting_time_b6==0 -> recovery_s=4"
+  },
+  {
+    "id": "R393",
+    "name": "Recovery allowance 2.2",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 76,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "recovering",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "queue_length_b4",
+        "operator": "==",
+        "value": 1
+      },
+      {
+        "fact": "waiting_time_b6",
+        "operator": "==",
+        "value": 1
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "recovery_s",
+        "value": 5
+      }
+    ],
+    "explanation": "Recovery allowance 2.2 | recovering==true & queue_length_b4==1 & waiting_time_b6==1 -> recovery_s=5"
+  },
+  {
+    "id": "R394",
+    "name": "Recovery allowance 2.3",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 76,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "recovering",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "queue_length_b4",
+        "operator": "==",
+        "value": 1
+      },
+      {
+        "fact": "waiting_time_b6",
+        "operator": "==",
+        "value": 2
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "recovery_s",
+        "value": 6
+      }
+    ],
+    "explanation": "Recovery allowance 2.3 | recovering==true & queue_length_b4==1 & waiting_time_b6==2 -> recovery_s=6"
+  },
+  {
+    "id": "R395",
+    "name": "Recovery allowance 2.4",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 76,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "recovering",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "queue_length_b4",
+        "operator": "==",
+        "value": 1
+      },
+      {
+        "fact": "waiting_time_b6",
+        "operator": "==",
+        "value": 3
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "recovery_s",
+        "value": 7
+      }
+    ],
+    "explanation": "Recovery allowance 2.4 | recovering==true & queue_length_b4==1 & waiting_time_b6==3 -> recovery_s=7"
+  },
+  {
+    "id": "R396",
+    "name": "Recovery allowance 2.5",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 76,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "recovering",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "queue_length_b4",
+        "operator": "==",
+        "value": 1
+      },
+      {
+        "fact": "waiting_time_b6",
+        "operator": "==",
+        "value": 4
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "recovery_s",
+        "value": 8
+      }
+    ],
+    "explanation": "Recovery allowance 2.5 | recovering==true & queue_length_b4==1 & waiting_time_b6==4 -> recovery_s=8"
+  },
+  {
+    "id": "R397",
+    "name": "Recovery allowance 2.6",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 76,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "recovering",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "queue_length_b4",
+        "operator": "==",
+        "value": 1
+      },
+      {
+        "fact": "waiting_time_b6",
+        "operator": "==",
+        "value": 5
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "recovery_s",
+        "value": 9
+      }
+    ],
+    "explanation": "Recovery allowance 2.6 | recovering==true & queue_length_b4==1 & waiting_time_b6==5 -> recovery_s=9"
+  },
+  {
+    "id": "R398",
+    "name": "Recovery allowance 3.1",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 76,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "recovering",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "queue_length_b4",
+        "operator": "==",
+        "value": 2
+      },
+      {
+        "fact": "waiting_time_b6",
+        "operator": "==",
+        "value": 0
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "recovery_s",
+        "value": 6
+      }
+    ],
+    "explanation": "Recovery allowance 3.1 | recovering==true & queue_length_b4==2 & waiting_time_b6==0 -> recovery_s=6"
+  },
+  {
+    "id": "R399",
+    "name": "Recovery allowance 3.2",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 76,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "recovering",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "queue_length_b4",
+        "operator": "==",
+        "value": 2
+      },
+      {
+        "fact": "waiting_time_b6",
+        "operator": "==",
+        "value": 1
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "recovery_s",
+        "value": 7
+      }
+    ],
+    "explanation": "Recovery allowance 3.2 | recovering==true & queue_length_b4==2 & waiting_time_b6==1 -> recovery_s=7"
+  },
+  {
+    "id": "R400",
+    "name": "Recovery allowance 3.3",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 76,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "recovering",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "queue_length_b4",
+        "operator": "==",
+        "value": 2
+      },
+      {
+        "fact": "waiting_time_b6",
+        "operator": "==",
+        "value": 2
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "recovery_s",
+        "value": 8
+      }
+    ],
+    "explanation": "Recovery allowance 3.3 | recovering==true & queue_length_b4==2 & waiting_time_b6==2 -> recovery_s=8"
+  },
+  {
+    "id": "R401",
+    "name": "Recovery allowance 3.4",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 76,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "recovering",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "queue_length_b4",
+        "operator": "==",
+        "value": 2
+      },
+      {
+        "fact": "waiting_time_b6",
+        "operator": "==",
+        "value": 3
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "recovery_s",
+        "value": 9
+      }
+    ],
+    "explanation": "Recovery allowance 3.4 | recovering==true & queue_length_b4==2 & waiting_time_b6==3 -> recovery_s=9"
+  },
+  {
+    "id": "R402",
+    "name": "Recovery allowance 3.5",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 76,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "recovering",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "queue_length_b4",
+        "operator": "==",
+        "value": 2
+      },
+      {
+        "fact": "waiting_time_b6",
+        "operator": "==",
+        "value": 4
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "recovery_s",
+        "value": 10
+      }
+    ],
+    "explanation": "Recovery allowance 3.5 | recovering==true & queue_length_b4==2 & waiting_time_b6==4 -> recovery_s=10"
+  },
+  {
+    "id": "R403",
+    "name": "Recovery allowance 3.6",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 76,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "recovering",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "queue_length_b4",
+        "operator": "==",
+        "value": 2
+      },
+      {
+        "fact": "waiting_time_b6",
+        "operator": "==",
+        "value": 5
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "recovery_s",
+        "value": 11
+      }
+    ],
+    "explanation": "Recovery allowance 3.6 | recovering==true & queue_length_b4==2 & waiting_time_b6==5 -> recovery_s=11"
+  },
+  {
+    "id": "R404",
+    "name": "Recovery allowance 4.1",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 76,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "recovering",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "queue_length_b4",
+        "operator": "==",
+        "value": 3
+      },
+      {
+        "fact": "waiting_time_b6",
+        "operator": "==",
+        "value": 0
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "recovery_s",
+        "value": 8
+      }
+    ],
+    "explanation": "Recovery allowance 4.1 | recovering==true & queue_length_b4==3 & waiting_time_b6==0 -> recovery_s=8"
+  },
+  {
+    "id": "R405",
+    "name": "Recovery allowance 4.2",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 76,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "recovering",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "queue_length_b4",
+        "operator": "==",
+        "value": 3
+      },
+      {
+        "fact": "waiting_time_b6",
+        "operator": "==",
+        "value": 1
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "recovery_s",
+        "value": 9
+      }
+    ],
+    "explanation": "Recovery allowance 4.2 | recovering==true & queue_length_b4==3 & waiting_time_b6==1 -> recovery_s=9"
+  },
+  {
+    "id": "R406",
+    "name": "Recovery allowance 4.3",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 76,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "recovering",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "queue_length_b4",
+        "operator": "==",
+        "value": 3
+      },
+      {
+        "fact": "waiting_time_b6",
+        "operator": "==",
+        "value": 2
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "recovery_s",
+        "value": 10
+      }
+    ],
+    "explanation": "Recovery allowance 4.3 | recovering==true & queue_length_b4==3 & waiting_time_b6==2 -> recovery_s=10"
+  },
+  {
+    "id": "R407",
+    "name": "Recovery allowance 4.4",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 76,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "recovering",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "queue_length_b4",
+        "operator": "==",
+        "value": 3
+      },
+      {
+        "fact": "waiting_time_b6",
+        "operator": "==",
+        "value": 3
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "recovery_s",
+        "value": 11
+      }
+    ],
+    "explanation": "Recovery allowance 4.4 | recovering==true & queue_length_b4==3 & waiting_time_b6==3 -> recovery_s=11"
+  },
+  {
+    "id": "R408",
+    "name": "Recovery allowance 4.5",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 76,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "recovering",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "queue_length_b4",
+        "operator": "==",
+        "value": 3
+      },
+      {
+        "fact": "waiting_time_b6",
+        "operator": "==",
+        "value": 4
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "recovery_s",
+        "value": 12
+      }
+    ],
+    "explanation": "Recovery allowance 4.5 | recovering==true & queue_length_b4==3 & waiting_time_b6==4 -> recovery_s=12"
+  },
+  {
+    "id": "R409",
+    "name": "Recovery allowance 4.6",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 76,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "recovering",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "queue_length_b4",
+        "operator": "==",
+        "value": 3
+      },
+      {
+        "fact": "waiting_time_b6",
+        "operator": "==",
+        "value": 5
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "recovery_s",
+        "value": 13
+      }
+    ],
+    "explanation": "Recovery allowance 4.6 | recovering==true & queue_length_b4==3 & waiting_time_b6==5 -> recovery_s=13"
+  },
+  {
+    "id": "R410",
+    "name": "End recovery early",
+    "category": "incident_management",
+    "scope": "approach",
+    "priority": 81,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "recovering",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "queue_length",
+        "operator": "==",
+        "value": 0
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "end_recovery",
+        "value": true
+      }
+    ],
+    "explanation": "End recovery early | recovering==true & queue_length==0 -> end_recovery=true"
+  }
+]

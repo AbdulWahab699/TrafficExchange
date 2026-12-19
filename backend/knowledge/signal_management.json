@@ -1,0 +1,4322 @@
+[
+  {
+    "id": "R101",
+    "name": "Green extension",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 65,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "congestion",
+        "operator": "==",
+        "value": "SEVERE"
+      },
+      {
+        "fact": "free_slots",
+        "operator": ">=",
+        "value": 3
+      },
+      {
+        "fact": "green_here",
+        "operator": "==",
+        "value": true
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "request_phase",
+        "value": "EXTEND"
+      }
+    ],
+    "explanation": "Green extension | congestion==SEVERE & free_slots>=3 & green_here==true -> request_phase=EXTEND"
+  },
+  {
+    "id": "R102",
+    "name": "Green target for empty queue, incoming band 0",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 51,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "queue_length_b5",
+        "operator": "==",
+        "value": 0
+      },
+      {
+        "fact": "incoming_b5",
+        "operator": "==",
+        "value": 0
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "green_s",
+        "value": 8
+      }
+    ],
+    "explanation": "Green target for empty queue, incoming band 0 | queue_length_b5==0 & incoming_b5==0 -> green_s=8"
+  },
+  {
+    "id": "R103",
+    "name": "Green target for empty queue, incoming band 1",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 51,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "queue_length_b5",
+        "operator": "==",
+        "value": 0
+      },
+      {
+        "fact": "incoming_b5",
+        "operator": "==",
+        "value": 1
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "green_s",
+        "value": 11
+      }
+    ],
+    "explanation": "Green target for empty queue, incoming band 1 | queue_length_b5==0 & incoming_b5==1 -> green_s=11"
+  },
+  {
+    "id": "R104",
+    "name": "Green target for empty queue, incoming band 2",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 51,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "queue_length_b5",
+        "operator": "==",
+        "value": 0
+      },
+      {
+        "fact": "incoming_b5",
+        "operator": "==",
+        "value": 2
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "green_s",
+        "value": 14
+      }
+    ],
+    "explanation": "Green target for empty queue, incoming band 2 | queue_length_b5==0 & incoming_b5==2 -> green_s=14"
+  },
+  {
+    "id": "R105",
+    "name": "Green target for empty queue, incoming band 3",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 51,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "queue_length_b5",
+        "operator": "==",
+        "value": 0
+      },
+      {
+        "fact": "incoming_b5",
+        "operator": "==",
+        "value": 3
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "green_s",
+        "value": 17
+      }
+    ],
+    "explanation": "Green target for empty queue, incoming band 3 | queue_length_b5==0 & incoming_b5==3 -> green_s=17"
+  },
+  {
+    "id": "R106",
+    "name": "Green target for empty queue, incoming band 4",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 51,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "queue_length_b5",
+        "operator": "==",
+        "value": 0
+      },
+      {
+        "fact": "incoming_b5",
+        "operator": "==",
+        "value": 4
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "green_s",
+        "value": 20
+      }
+    ],
+    "explanation": "Green target for empty queue, incoming band 4 | queue_length_b5==0 & incoming_b5==4 -> green_s=20"
+  },
+  {
+    "id": "R107",
+    "name": "Green target 2.1",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 51,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "queue_length_b5",
+        "operator": "==",
+        "value": 1
+      },
+      {
+        "fact": "waiting_time_b5",
+        "operator": "==",
+        "value": 0
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "green_s",
+        "value": 13
+      }
+    ],
+    "explanation": "Green target 2.1 | queue_length_b5==1 & waiting_time_b5==0 -> green_s=13"
+  },
+  {
+    "id": "R108",
+    "name": "Green target 2.2",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 51,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "queue_length_b5",
+        "operator": "==",
+        "value": 1
+      },
+      {
+        "fact": "waiting_time_b5",
+        "operator": "==",
+        "value": 1
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "green_s",
+        "value": 16
+      }
+    ],
+    "explanation": "Green target 2.2 | queue_length_b5==1 & waiting_time_b5==1 -> green_s=16"
+  },
+  {
+    "id": "R109",
+    "name": "Green target 2.3",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 51,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "queue_length_b5",
+        "operator": "==",
+        "value": 1
+      },
+      {
+        "fact": "waiting_time_b5",
+        "operator": "==",
+        "value": 2
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "green_s",
+        "value": 19
+      }
+    ],
+    "explanation": "Green target 2.3 | queue_length_b5==1 & waiting_time_b5==2 -> green_s=19"
+  },
+  {
+    "id": "R110",
+    "name": "Green target 2.4",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 51,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "queue_length_b5",
+        "operator": "==",
+        "value": 1
+      },
+      {
+        "fact": "waiting_time_b5",
+        "operator": "==",
+        "value": 3
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "green_s",
+        "value": 22
+      }
+    ],
+    "explanation": "Green target 2.4 | queue_length_b5==1 & waiting_time_b5==3 -> green_s=22"
+  },
+  {
+    "id": "R111",
+    "name": "Green target 2.5",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 51,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "queue_length_b5",
+        "operator": "==",
+        "value": 1
+      },
+      {
+        "fact": "waiting_time_b5",
+        "operator": "==",
+        "value": 4
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "green_s",
+        "value": 25
+      }
+    ],
+    "explanation": "Green target 2.5 | queue_length_b5==1 & waiting_time_b5==4 -> green_s=25"
+  },
+  {
+    "id": "R112",
+    "name": "Green target 3.1",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 51,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "queue_length_b5",
+        "operator": "==",
+        "value": 2
+      },
+      {
+        "fact": "waiting_time_b5",
+        "operator": "==",
+        "value": 0
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "green_s",
+        "value": 18
+      }
+    ],
+    "explanation": "Green target 3.1 | queue_length_b5==2 & waiting_time_b5==0 -> green_s=18"
+  },
+  {
+    "id": "R113",
+    "name": "Green target 3.2",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 51,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "queue_length_b5",
+        "operator": "==",
+        "value": 2
+      },
+      {
+        "fact": "waiting_time_b5",
+        "operator": "==",
+        "value": 1
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "green_s",
+        "value": 21
+      }
+    ],
+    "explanation": "Green target 3.2 | queue_length_b5==2 & waiting_time_b5==1 -> green_s=21"
+  },
+  {
+    "id": "R114",
+    "name": "Green target 3.3",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 51,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "queue_length_b5",
+        "operator": "==",
+        "value": 2
+      },
+      {
+        "fact": "waiting_time_b5",
+        "operator": "==",
+        "value": 2
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "green_s",
+        "value": 24
+      }
+    ],
+    "explanation": "Green target 3.3 | queue_length_b5==2 & waiting_time_b5==2 -> green_s=24"
+  },
+  {
+    "id": "R115",
+    "name": "Green target 3.4",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 51,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "queue_length_b5",
+        "operator": "==",
+        "value": 2
+      },
+      {
+        "fact": "waiting_time_b5",
+        "operator": "==",
+        "value": 3
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "green_s",
+        "value": 27
+      }
+    ],
+    "explanation": "Green target 3.4 | queue_length_b5==2 & waiting_time_b5==3 -> green_s=27"
+  },
+  {
+    "id": "R116",
+    "name": "Green target 3.5",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 51,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "queue_length_b5",
+        "operator": "==",
+        "value": 2
+      },
+      {
+        "fact": "waiting_time_b5",
+        "operator": "==",
+        "value": 4
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "green_s",
+        "value": 30
+      }
+    ],
+    "explanation": "Green target 3.5 | queue_length_b5==2 & waiting_time_b5==4 -> green_s=30"
+  },
+  {
+    "id": "R117",
+    "name": "Green target 4.1",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 51,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "queue_length_b5",
+        "operator": "==",
+        "value": 3
+      },
+      {
+        "fact": "waiting_time_b5",
+        "operator": "==",
+        "value": 0
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "green_s",
+        "value": 23
+      }
+    ],
+    "explanation": "Green target 4.1 | queue_length_b5==3 & waiting_time_b5==0 -> green_s=23"
+  },
+  {
+    "id": "R118",
+    "name": "Green target 4.2",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 51,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "queue_length_b5",
+        "operator": "==",
+        "value": 3
+      },
+      {
+        "fact": "waiting_time_b5",
+        "operator": "==",
+        "value": 1
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "green_s",
+        "value": 26
+      }
+    ],
+    "explanation": "Green target 4.2 | queue_length_b5==3 & waiting_time_b5==1 -> green_s=26"
+  },
+  {
+    "id": "R119",
+    "name": "Green target 4.3",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 51,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "queue_length_b5",
+        "operator": "==",
+        "value": 3
+      },
+      {
+        "fact": "waiting_time_b5",
+        "operator": "==",
+        "value": 2
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "green_s",
+        "value": 29
+      }
+    ],
+    "explanation": "Green target 4.3 | queue_length_b5==3 & waiting_time_b5==2 -> green_s=29"
+  },
+  {
+    "id": "R120",
+    "name": "Green target 4.4",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 51,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "queue_length_b5",
+        "operator": "==",
+        "value": 3
+      },
+      {
+        "fact": "waiting_time_b5",
+        "operator": "==",
+        "value": 3
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "green_s",
+        "value": 32
+      }
+    ],
+    "explanation": "Green target 4.4 | queue_length_b5==3 & waiting_time_b5==3 -> green_s=32"
+  },
+  {
+    "id": "R121",
+    "name": "Green target 4.5",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 51,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "queue_length_b5",
+        "operator": "==",
+        "value": 3
+      },
+      {
+        "fact": "waiting_time_b5",
+        "operator": "==",
+        "value": 4
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "green_s",
+        "value": 35
+      }
+    ],
+    "explanation": "Green target 4.5 | queue_length_b5==3 & waiting_time_b5==4 -> green_s=35"
+  },
+  {
+    "id": "R122",
+    "name": "Green target 5.1",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 51,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "queue_length_b5",
+        "operator": "==",
+        "value": 4
+      },
+      {
+        "fact": "waiting_time_b5",
+        "operator": "==",
+        "value": 0
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "green_s",
+        "value": 28
+      }
+    ],
+    "explanation": "Green target 5.1 | queue_length_b5==4 & waiting_time_b5==0 -> green_s=28"
+  },
+  {
+    "id": "R123",
+    "name": "Green target 5.2",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 51,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "queue_length_b5",
+        "operator": "==",
+        "value": 4
+      },
+      {
+        "fact": "waiting_time_b5",
+        "operator": "==",
+        "value": 1
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "green_s",
+        "value": 31
+      }
+    ],
+    "explanation": "Green target 5.2 | queue_length_b5==4 & waiting_time_b5==1 -> green_s=31"
+  },
+  {
+    "id": "R124",
+    "name": "Green target 5.3",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 51,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "queue_length_b5",
+        "operator": "==",
+        "value": 4
+      },
+      {
+        "fact": "waiting_time_b5",
+        "operator": "==",
+        "value": 2
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "green_s",
+        "value": 34
+      }
+    ],
+    "explanation": "Green target 5.3 | queue_length_b5==4 & waiting_time_b5==2 -> green_s=34"
+  },
+  {
+    "id": "R125",
+    "name": "Green target 5.4",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 51,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "queue_length_b5",
+        "operator": "==",
+        "value": 4
+      },
+      {
+        "fact": "waiting_time_b5",
+        "operator": "==",
+        "value": 3
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "green_s",
+        "value": 37
+      }
+    ],
+    "explanation": "Green target 5.4 | queue_length_b5==4 & waiting_time_b5==3 -> green_s=37"
+  },
+  {
+    "id": "R126",
+    "name": "Green target 5.5",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 51,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "queue_length_b5",
+        "operator": "==",
+        "value": 4
+      },
+      {
+        "fact": "waiting_time_b5",
+        "operator": "==",
+        "value": 4
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "green_s",
+        "value": 40
+      }
+    ],
+    "explanation": "Green target 5.5 | queue_length_b5==4 & waiting_time_b5==4 -> green_s=40"
+  },
+  {
+    "id": "R127",
+    "name": "Extension budget 1.1",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 52,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "green_here",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "free_slots_b5",
+        "operator": "==",
+        "value": 0
+      },
+      {
+        "fact": "queue_length_b5",
+        "operator": "==",
+        "value": 0
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "extra_s",
+        "value": 0
+      }
+    ],
+    "explanation": "Extension budget 1.1 | green_here==true & free_slots_b5==0 & queue_length_b5==0 -> extra_s=0"
+  },
+  {
+    "id": "R128",
+    "name": "Extension budget 1.2",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 52,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "green_here",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "free_slots_b5",
+        "operator": "==",
+        "value": 0
+      },
+      {
+        "fact": "queue_length_b5",
+        "operator": "==",
+        "value": 1
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "extra_s",
+        "value": 1
+      }
+    ],
+    "explanation": "Extension budget 1.2 | green_here==true & free_slots_b5==0 & queue_length_b5==1 -> extra_s=1"
+  },
+  {
+    "id": "R129",
+    "name": "Extension budget 1.3",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 52,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "green_here",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "free_slots_b5",
+        "operator": "==",
+        "value": 0
+      },
+      {
+        "fact": "queue_length_b5",
+        "operator": "==",
+        "value": 2
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "extra_s",
+        "value": 2
+      }
+    ],
+    "explanation": "Extension budget 1.3 | green_here==true & free_slots_b5==0 & queue_length_b5==2 -> extra_s=2"
+  },
+  {
+    "id": "R130",
+    "name": "Extension budget 1.4",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 52,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "green_here",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "free_slots_b5",
+        "operator": "==",
+        "value": 0
+      },
+      {
+        "fact": "queue_length_b5",
+        "operator": "==",
+        "value": 3
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "extra_s",
+        "value": 3
+      }
+    ],
+    "explanation": "Extension budget 1.4 | green_here==true & free_slots_b5==0 & queue_length_b5==3 -> extra_s=3"
+  },
+  {
+    "id": "R131",
+    "name": "Skip empty demand",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 45,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "demand",
+        "operator": "==",
+        "value": "EMPTY"
+      },
+      {
+        "fact": "ambulance_present",
+        "operator": "==",
+        "value": false
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "skip",
+        "value": true
+      }
+    ],
+    "explanation": "Skip empty demand | demand==EMPTY & ambulance_present==false -> skip=true"
+  },
+  {
+    "id": "R132",
+    "name": "Serve only waiting axis",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 55,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "queue_length",
+        "operator": ">",
+        "value": 0
+      },
+      {
+        "fact": "rival_queue",
+        "operator": "==",
+        "value": 0
+      },
+      {
+        "fact": "free_slots",
+        "operator": ">",
+        "value": 0
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "request_phase",
+        "value": "SERVE"
+      }
+    ],
+    "explanation": "Serve only waiting axis | queue_length>0 & rival_queue==0 & free_slots>0 -> request_phase=SERVE"
+  },
+  {
+    "id": "R133",
+    "name": "Prevent spillback",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 82,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "free_slots",
+        "operator": "==",
+        "value": 0
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "entry",
+        "value": "STOP"
+      }
+    ],
+    "explanation": "Prevent spillback | free_slots==0 -> entry=STOP"
+  },
+  {
+    "id": "R134",
+    "name": "Limit last slot",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 60,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "free_slots",
+        "operator": "==",
+        "value": 1
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "entry",
+        "value": "METER"
+      }
+    ],
+    "explanation": "Limit last slot | free_slots==1 -> entry=METER"
+  },
+  {
+    "id": "R135",
+    "name": "Maximum green reached",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 74,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "green_here",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "elapsed",
+        "operator": ">=",
+        "value": 45
+      },
+      {
+        "fact": "rival_queue",
+        "operator": ">",
+        "value": 0
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "request_phase",
+        "value": "YIELD"
+      }
+    ],
+    "explanation": "Maximum green reached | green_here==true & elapsed>=45 & rival_queue>0 -> request_phase=YIELD"
+  },
+  {
+    "id": "R136",
+    "name": "Long red relief",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 76,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "red_age",
+        "operator": ">=",
+        "value": 90
+      },
+      {
+        "fact": "queue_length",
+        "operator": ">",
+        "value": 0
+      },
+      {
+        "fact": "free_slots",
+        "operator": ">",
+        "value": 0
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "request_phase",
+        "value": "SERVE"
+      }
+    ],
+    "explanation": "Long red relief | red_age>=90 & queue_length>0 & free_slots>0 -> request_phase=SERVE"
+  },
+  {
+    "id": "R137",
+    "name": "Empty green release",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 58,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "green_here",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "axis_count",
+        "operator": "==",
+        "value": 0
+      },
+      {
+        "fact": "rival_queue",
+        "operator": ">",
+        "value": 0
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "request_phase",
+        "value": "YIELD"
+      }
+    ],
+    "explanation": "Empty green release | green_here==true & axis_count==0 & rival_queue>0 -> request_phase=YIELD"
+  },
+  {
+    "id": "R138",
+    "name": "Minimum green guard",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 70,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "green_here",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "elapsed",
+        "operator": "<",
+        "value": 8
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "request_phase",
+        "value": "HOLD"
+      }
+    ],
+    "explanation": "Minimum green guard | green_here==true & elapsed<8 -> request_phase=HOLD"
+  },
+  {
+    "id": "R139",
+    "name": "Protect incoming platoon",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 59,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incoming",
+        "operator": ">=",
+        "value": 4
+      },
+      {
+        "fact": "free_slots",
+        "operator": ">=",
+        "value": 6
+      },
+      {
+        "fact": "green_here",
+        "operator": "==",
+        "value": true
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "request_phase",
+        "value": "EXTEND"
+      }
+    ],
+    "explanation": "Protect incoming platoon | incoming>=4 & free_slots>=6 & green_here==true -> request_phase=EXTEND"
+  },
+  {
+    "id": "R140",
+    "name": "Avoid blocked axis",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 81,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "axis_blocked",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "rival_queue",
+        "operator": ">",
+        "value": 0
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "request_phase",
+        "value": "YIELD"
+      }
+    ],
+    "explanation": "Avoid blocked axis | axis_blocked==true & rival_queue>0 -> request_phase=YIELD"
+  },
+  {
+    "id": "R141",
+    "name": "Extension budget 1.5",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 52,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "green_here",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "free_slots_b5",
+        "operator": "==",
+        "value": 0
+      },
+      {
+        "fact": "queue_length_b5",
+        "operator": "==",
+        "value": 4
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "extra_s",
+        "value": 4
+      }
+    ],
+    "explanation": "Extension budget 1.5 | green_here==true & free_slots_b5==0 & queue_length_b5==4 -> extra_s=4"
+  },
+  {
+    "id": "R142",
+    "name": "Extension budget 2.1",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 52,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "green_here",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "free_slots_b5",
+        "operator": "==",
+        "value": 1
+      },
+      {
+        "fact": "queue_length_b5",
+        "operator": "==",
+        "value": 0
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "extra_s",
+        "value": 2
+      }
+    ],
+    "explanation": "Extension budget 2.1 | green_here==true & free_slots_b5==1 & queue_length_b5==0 -> extra_s=2"
+  },
+  {
+    "id": "R143",
+    "name": "Extension budget 2.2",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 52,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "green_here",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "free_slots_b5",
+        "operator": "==",
+        "value": 1
+      },
+      {
+        "fact": "queue_length_b5",
+        "operator": "==",
+        "value": 1
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "extra_s",
+        "value": 3
+      }
+    ],
+    "explanation": "Extension budget 2.2 | green_here==true & free_slots_b5==1 & queue_length_b5==1 -> extra_s=3"
+  },
+  {
+    "id": "R144",
+    "name": "Extension budget 2.3",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 52,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "green_here",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "free_slots_b5",
+        "operator": "==",
+        "value": 1
+      },
+      {
+        "fact": "queue_length_b5",
+        "operator": "==",
+        "value": 2
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "extra_s",
+        "value": 4
+      }
+    ],
+    "explanation": "Extension budget 2.3 | green_here==true & free_slots_b5==1 & queue_length_b5==2 -> extra_s=4"
+  },
+  {
+    "id": "R145",
+    "name": "Extension budget 2.4",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 52,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "green_here",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "free_slots_b5",
+        "operator": "==",
+        "value": 1
+      },
+      {
+        "fact": "queue_length_b5",
+        "operator": "==",
+        "value": 3
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "extra_s",
+        "value": 5
+      }
+    ],
+    "explanation": "Extension budget 2.4 | green_here==true & free_slots_b5==1 & queue_length_b5==3 -> extra_s=5"
+  },
+  {
+    "id": "R146",
+    "name": "Extension budget 2.5",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 52,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "green_here",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "free_slots_b5",
+        "operator": "==",
+        "value": 1
+      },
+      {
+        "fact": "queue_length_b5",
+        "operator": "==",
+        "value": 4
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "extra_s",
+        "value": 6
+      }
+    ],
+    "explanation": "Extension budget 2.5 | green_here==true & free_slots_b5==1 & queue_length_b5==4 -> extra_s=6"
+  },
+  {
+    "id": "R147",
+    "name": "Extension budget 3.1",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 52,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "green_here",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "free_slots_b5",
+        "operator": "==",
+        "value": 2
+      },
+      {
+        "fact": "queue_length_b5",
+        "operator": "==",
+        "value": 0
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "extra_s",
+        "value": 4
+      }
+    ],
+    "explanation": "Extension budget 3.1 | green_here==true & free_slots_b5==2 & queue_length_b5==0 -> extra_s=4"
+  },
+  {
+    "id": "R148",
+    "name": "Extension budget 3.2",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 52,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "green_here",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "free_slots_b5",
+        "operator": "==",
+        "value": 2
+      },
+      {
+        "fact": "queue_length_b5",
+        "operator": "==",
+        "value": 1
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "extra_s",
+        "value": 5
+      }
+    ],
+    "explanation": "Extension budget 3.2 | green_here==true & free_slots_b5==2 & queue_length_b5==1 -> extra_s=5"
+  },
+  {
+    "id": "R149",
+    "name": "Extension budget 3.3",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 52,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "green_here",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "free_slots_b5",
+        "operator": "==",
+        "value": 2
+      },
+      {
+        "fact": "queue_length_b5",
+        "operator": "==",
+        "value": 2
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "extra_s",
+        "value": 6
+      }
+    ],
+    "explanation": "Extension budget 3.3 | green_here==true & free_slots_b5==2 & queue_length_b5==2 -> extra_s=6"
+  },
+  {
+    "id": "R150",
+    "name": "Extension budget 3.4",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 52,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "green_here",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "free_slots_b5",
+        "operator": "==",
+        "value": 2
+      },
+      {
+        "fact": "queue_length_b5",
+        "operator": "==",
+        "value": 3
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "extra_s",
+        "value": 7
+      }
+    ],
+    "explanation": "Extension budget 3.4 | green_here==true & free_slots_b5==2 & queue_length_b5==3 -> extra_s=7"
+  },
+  {
+    "id": "R151",
+    "name": "Extension budget 3.5",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 52,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "green_here",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "free_slots_b5",
+        "operator": "==",
+        "value": 2
+      },
+      {
+        "fact": "queue_length_b5",
+        "operator": "==",
+        "value": 4
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "extra_s",
+        "value": 8
+      }
+    ],
+    "explanation": "Extension budget 3.5 | green_here==true & free_slots_b5==2 & queue_length_b5==4 -> extra_s=8"
+  },
+  {
+    "id": "R152",
+    "name": "Extension budget 4.1",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 52,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "green_here",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "free_slots_b5",
+        "operator": "==",
+        "value": 3
+      },
+      {
+        "fact": "queue_length_b5",
+        "operator": "==",
+        "value": 0
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "extra_s",
+        "value": 6
+      }
+    ],
+    "explanation": "Extension budget 4.1 | green_here==true & free_slots_b5==3 & queue_length_b5==0 -> extra_s=6"
+  },
+  {
+    "id": "R153",
+    "name": "Extension budget 4.2",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 52,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "green_here",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "free_slots_b5",
+        "operator": "==",
+        "value": 3
+      },
+      {
+        "fact": "queue_length_b5",
+        "operator": "==",
+        "value": 1
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "extra_s",
+        "value": 7
+      }
+    ],
+    "explanation": "Extension budget 4.2 | green_here==true & free_slots_b5==3 & queue_length_b5==1 -> extra_s=7"
+  },
+  {
+    "id": "R154",
+    "name": "Extension budget 4.3",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 52,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "green_here",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "free_slots_b5",
+        "operator": "==",
+        "value": 3
+      },
+      {
+        "fact": "queue_length_b5",
+        "operator": "==",
+        "value": 2
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "extra_s",
+        "value": 8
+      }
+    ],
+    "explanation": "Extension budget 4.3 | green_here==true & free_slots_b5==3 & queue_length_b5==2 -> extra_s=8"
+  },
+  {
+    "id": "R155",
+    "name": "Extension budget 4.4",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 52,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "green_here",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "free_slots_b5",
+        "operator": "==",
+        "value": 3
+      },
+      {
+        "fact": "queue_length_b5",
+        "operator": "==",
+        "value": 3
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "extra_s",
+        "value": 9
+      }
+    ],
+    "explanation": "Extension budget 4.4 | green_here==true & free_slots_b5==3 & queue_length_b5==3 -> extra_s=9"
+  },
+  {
+    "id": "R156",
+    "name": "Extension budget 4.5",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 52,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "green_here",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "free_slots_b5",
+        "operator": "==",
+        "value": 3
+      },
+      {
+        "fact": "queue_length_b5",
+        "operator": "==",
+        "value": 4
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "extra_s",
+        "value": 10
+      }
+    ],
+    "explanation": "Extension budget 4.5 | green_here==true & free_slots_b5==3 & queue_length_b5==4 -> extra_s=10"
+  },
+  {
+    "id": "R157",
+    "name": "Extension budget 5.1",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 52,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "green_here",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "free_slots_b5",
+        "operator": "==",
+        "value": 4
+      },
+      {
+        "fact": "queue_length_b5",
+        "operator": "==",
+        "value": 0
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "extra_s",
+        "value": 8
+      }
+    ],
+    "explanation": "Extension budget 5.1 | green_here==true & free_slots_b5==4 & queue_length_b5==0 -> extra_s=8"
+  },
+  {
+    "id": "R158",
+    "name": "Extension budget 5.2",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 52,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "green_here",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "free_slots_b5",
+        "operator": "==",
+        "value": 4
+      },
+      {
+        "fact": "queue_length_b5",
+        "operator": "==",
+        "value": 1
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "extra_s",
+        "value": 9
+      }
+    ],
+    "explanation": "Extension budget 5.2 | green_here==true & free_slots_b5==4 & queue_length_b5==1 -> extra_s=9"
+  },
+  {
+    "id": "R159",
+    "name": "Extension budget 5.3",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 52,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "green_here",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "free_slots_b5",
+        "operator": "==",
+        "value": 4
+      },
+      {
+        "fact": "queue_length_b5",
+        "operator": "==",
+        "value": 2
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "extra_s",
+        "value": 10
+      }
+    ],
+    "explanation": "Extension budget 5.3 | green_here==true & free_slots_b5==4 & queue_length_b5==2 -> extra_s=10"
+  },
+  {
+    "id": "R160",
+    "name": "Extension budget 5.4",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 52,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "green_here",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "free_slots_b5",
+        "operator": "==",
+        "value": 4
+      },
+      {
+        "fact": "queue_length_b5",
+        "operator": "==",
+        "value": 3
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "extra_s",
+        "value": 11
+      }
+    ],
+    "explanation": "Extension budget 5.4 | green_here==true & free_slots_b5==4 & queue_length_b5==3 -> extra_s=11"
+  },
+  {
+    "id": "R161",
+    "name": "Extension budget 5.5",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 52,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "green_here",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "free_slots_b5",
+        "operator": "==",
+        "value": 4
+      },
+      {
+        "fact": "queue_length_b5",
+        "operator": "==",
+        "value": 4
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "extra_s",
+        "value": 12
+      }
+    ],
+    "explanation": "Extension budget 5.5 | green_here==true & free_slots_b5==4 & queue_length_b5==4 -> extra_s=12"
+  },
+  {
+    "id": "R162",
+    "name": "Demand rank 1.1",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 53,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "pressure_b5",
+        "operator": "==",
+        "value": 0
+      },
+      {
+        "fact": "stress_b5",
+        "operator": "==",
+        "value": 0
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "rank",
+        "value": 0
+      }
+    ],
+    "explanation": "Demand rank 1.1 | pressure_b5==0 & stress_b5==0 -> rank=0"
+  },
+  {
+    "id": "R163",
+    "name": "Demand rank 1.2",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 53,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "pressure_b5",
+        "operator": "==",
+        "value": 0
+      },
+      {
+        "fact": "stress_b5",
+        "operator": "==",
+        "value": 1
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "rank",
+        "value": 7
+      }
+    ],
+    "explanation": "Demand rank 1.2 | pressure_b5==0 & stress_b5==1 -> rank=7"
+  },
+  {
+    "id": "R164",
+    "name": "Demand rank 1.3",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 53,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "pressure_b5",
+        "operator": "==",
+        "value": 0
+      },
+      {
+        "fact": "stress_b5",
+        "operator": "==",
+        "value": 2
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "rank",
+        "value": 14
+      }
+    ],
+    "explanation": "Demand rank 1.3 | pressure_b5==0 & stress_b5==2 -> rank=14"
+  },
+  {
+    "id": "R165",
+    "name": "Demand rank 1.4",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 53,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "pressure_b5",
+        "operator": "==",
+        "value": 0
+      },
+      {
+        "fact": "stress_b5",
+        "operator": "==",
+        "value": 3
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "rank",
+        "value": 21
+      }
+    ],
+    "explanation": "Demand rank 1.4 | pressure_b5==0 & stress_b5==3 -> rank=21"
+  },
+  {
+    "id": "R166",
+    "name": "Demand rank 1.5",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 53,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "pressure_b5",
+        "operator": "==",
+        "value": 0
+      },
+      {
+        "fact": "stress_b5",
+        "operator": "==",
+        "value": 4
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "rank",
+        "value": 28
+      }
+    ],
+    "explanation": "Demand rank 1.5 | pressure_b5==0 & stress_b5==4 -> rank=28"
+  },
+  {
+    "id": "R167",
+    "name": "Demand rank 2.1",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 53,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "pressure_b5",
+        "operator": "==",
+        "value": 1
+      },
+      {
+        "fact": "stress_b5",
+        "operator": "==",
+        "value": 0
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "rank",
+        "value": 12
+      }
+    ],
+    "explanation": "Demand rank 2.1 | pressure_b5==1 & stress_b5==0 -> rank=12"
+  },
+  {
+    "id": "R168",
+    "name": "Demand rank 2.2",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 53,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "pressure_b5",
+        "operator": "==",
+        "value": 1
+      },
+      {
+        "fact": "stress_b5",
+        "operator": "==",
+        "value": 1
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "rank",
+        "value": 19
+      }
+    ],
+    "explanation": "Demand rank 2.2 | pressure_b5==1 & stress_b5==1 -> rank=19"
+  },
+  {
+    "id": "R169",
+    "name": "Demand rank 2.3",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 53,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "pressure_b5",
+        "operator": "==",
+        "value": 1
+      },
+      {
+        "fact": "stress_b5",
+        "operator": "==",
+        "value": 2
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "rank",
+        "value": 26
+      }
+    ],
+    "explanation": "Demand rank 2.3 | pressure_b5==1 & stress_b5==2 -> rank=26"
+  },
+  {
+    "id": "R170",
+    "name": "Demand rank 2.4",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 53,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "pressure_b5",
+        "operator": "==",
+        "value": 1
+      },
+      {
+        "fact": "stress_b5",
+        "operator": "==",
+        "value": 3
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "rank",
+        "value": 33
+      }
+    ],
+    "explanation": "Demand rank 2.4 | pressure_b5==1 & stress_b5==3 -> rank=33"
+  },
+  {
+    "id": "R171",
+    "name": "Demand rank 2.5",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 53,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "pressure_b5",
+        "operator": "==",
+        "value": 1
+      },
+      {
+        "fact": "stress_b5",
+        "operator": "==",
+        "value": 4
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "rank",
+        "value": 40
+      }
+    ],
+    "explanation": "Demand rank 2.5 | pressure_b5==1 & stress_b5==4 -> rank=40"
+  },
+  {
+    "id": "R172",
+    "name": "Demand rank 3.1",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 53,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "pressure_b5",
+        "operator": "==",
+        "value": 2
+      },
+      {
+        "fact": "stress_b5",
+        "operator": "==",
+        "value": 0
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "rank",
+        "value": 24
+      }
+    ],
+    "explanation": "Demand rank 3.1 | pressure_b5==2 & stress_b5==0 -> rank=24"
+  },
+  {
+    "id": "R173",
+    "name": "Demand rank 3.2",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 53,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "pressure_b5",
+        "operator": "==",
+        "value": 2
+      },
+      {
+        "fact": "stress_b5",
+        "operator": "==",
+        "value": 1
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "rank",
+        "value": 31
+      }
+    ],
+    "explanation": "Demand rank 3.2 | pressure_b5==2 & stress_b5==1 -> rank=31"
+  },
+  {
+    "id": "R174",
+    "name": "Demand rank 3.3",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 53,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "pressure_b5",
+        "operator": "==",
+        "value": 2
+      },
+      {
+        "fact": "stress_b5",
+        "operator": "==",
+        "value": 2
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "rank",
+        "value": 38
+      }
+    ],
+    "explanation": "Demand rank 3.3 | pressure_b5==2 & stress_b5==2 -> rank=38"
+  },
+  {
+    "id": "R175",
+    "name": "Demand rank 3.4",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 53,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "pressure_b5",
+        "operator": "==",
+        "value": 2
+      },
+      {
+        "fact": "stress_b5",
+        "operator": "==",
+        "value": 3
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "rank",
+        "value": 45
+      }
+    ],
+    "explanation": "Demand rank 3.4 | pressure_b5==2 & stress_b5==3 -> rank=45"
+  },
+  {
+    "id": "R176",
+    "name": "Demand rank 3.5",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 53,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "pressure_b5",
+        "operator": "==",
+        "value": 2
+      },
+      {
+        "fact": "stress_b5",
+        "operator": "==",
+        "value": 4
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "rank",
+        "value": 52
+      }
+    ],
+    "explanation": "Demand rank 3.5 | pressure_b5==2 & stress_b5==4 -> rank=52"
+  },
+  {
+    "id": "R177",
+    "name": "Demand rank 4.1",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 53,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "pressure_b5",
+        "operator": "==",
+        "value": 3
+      },
+      {
+        "fact": "stress_b5",
+        "operator": "==",
+        "value": 0
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "rank",
+        "value": 36
+      }
+    ],
+    "explanation": "Demand rank 4.1 | pressure_b5==3 & stress_b5==0 -> rank=36"
+  },
+  {
+    "id": "R178",
+    "name": "Demand rank 4.2",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 53,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "pressure_b5",
+        "operator": "==",
+        "value": 3
+      },
+      {
+        "fact": "stress_b5",
+        "operator": "==",
+        "value": 1
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "rank",
+        "value": 43
+      }
+    ],
+    "explanation": "Demand rank 4.2 | pressure_b5==3 & stress_b5==1 -> rank=43"
+  },
+  {
+    "id": "R179",
+    "name": "Demand rank 4.3",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 53,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "pressure_b5",
+        "operator": "==",
+        "value": 3
+      },
+      {
+        "fact": "stress_b5",
+        "operator": "==",
+        "value": 2
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "rank",
+        "value": 50
+      }
+    ],
+    "explanation": "Demand rank 4.3 | pressure_b5==3 & stress_b5==2 -> rank=50"
+  },
+  {
+    "id": "R180",
+    "name": "Demand rank 4.4",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 53,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "pressure_b5",
+        "operator": "==",
+        "value": 3
+      },
+      {
+        "fact": "stress_b5",
+        "operator": "==",
+        "value": 3
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "rank",
+        "value": 57
+      }
+    ],
+    "explanation": "Demand rank 4.4 | pressure_b5==3 & stress_b5==3 -> rank=57"
+  },
+  {
+    "id": "R181",
+    "name": "Growing queue boost",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 61,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "growing",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "free_slots",
+        "operator": ">=",
+        "value": 5
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "boost",
+        "value": 8
+      }
+    ],
+    "explanation": "Growing queue boost | growing==true & free_slots>=5 -> boost=8"
+  },
+  {
+    "id": "R182",
+    "name": "Clear dense approach",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 62,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "density_high",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "free_slots",
+        "operator": ">=",
+        "value": 8
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "boost",
+        "value": 12
+      }
+    ],
+    "explanation": "Clear dense approach | density_high==true & free_slots>=8 -> boost=12"
+  },
+  {
+    "id": "R183",
+    "name": "Demand rank 4.5",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 53,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "pressure_b5",
+        "operator": "==",
+        "value": 3
+      },
+      {
+        "fact": "stress_b5",
+        "operator": "==",
+        "value": 4
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "rank",
+        "value": 64
+      }
+    ],
+    "explanation": "Demand rank 4.5 | pressure_b5==3 & stress_b5==4 -> rank=64"
+  },
+  {
+    "id": "R184",
+    "name": "Demand rank 5.1",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 53,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "pressure_b5",
+        "operator": "==",
+        "value": 4
+      },
+      {
+        "fact": "stress_b5",
+        "operator": "==",
+        "value": 0
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "rank",
+        "value": 48
+      }
+    ],
+    "explanation": "Demand rank 5.1 | pressure_b5==4 & stress_b5==0 -> rank=48"
+  },
+  {
+    "id": "R185",
+    "name": "Demand rank 5.2",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 53,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "pressure_b5",
+        "operator": "==",
+        "value": 4
+      },
+      {
+        "fact": "stress_b5",
+        "operator": "==",
+        "value": 1
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "rank",
+        "value": 55
+      }
+    ],
+    "explanation": "Demand rank 5.2 | pressure_b5==4 & stress_b5==1 -> rank=55"
+  },
+  {
+    "id": "R186",
+    "name": "Demand rank 5.3",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 53,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "pressure_b5",
+        "operator": "==",
+        "value": 4
+      },
+      {
+        "fact": "stress_b5",
+        "operator": "==",
+        "value": 2
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "rank",
+        "value": 62
+      }
+    ],
+    "explanation": "Demand rank 5.3 | pressure_b5==4 & stress_b5==2 -> rank=62"
+  },
+  {
+    "id": "R187",
+    "name": "Demand rank 5.4",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 53,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "pressure_b5",
+        "operator": "==",
+        "value": 4
+      },
+      {
+        "fact": "stress_b5",
+        "operator": "==",
+        "value": 3
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "rank",
+        "value": 69
+      }
+    ],
+    "explanation": "Demand rank 5.4 | pressure_b5==4 & stress_b5==3 -> rank=69"
+  },
+  {
+    "id": "R188",
+    "name": "Demand rank 5.5",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 53,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "pressure_b5",
+        "operator": "==",
+        "value": 4
+      },
+      {
+        "fact": "stress_b5",
+        "operator": "==",
+        "value": 4
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "rank",
+        "value": 76
+      }
+    ],
+    "explanation": "Demand rank 5.5 | pressure_b5==4 & stress_b5==4 -> rank=76"
+  },
+  {
+    "id": "R189",
+    "name": "Fairness weight 1.1",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 54,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "debt_b5",
+        "operator": "==",
+        "value": 0
+      },
+      {
+        "fact": "rival_queue_b5",
+        "operator": "==",
+        "value": 0
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "fairness",
+        "value": 12
+      }
+    ],
+    "explanation": "Fairness weight 1.1 | debt_b5==0 & rival_queue_b5==0 -> fairness=12"
+  },
+  {
+    "id": "R190",
+    "name": "Fairness weight 1.2",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 54,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "debt_b5",
+        "operator": "==",
+        "value": 0
+      },
+      {
+        "fact": "rival_queue_b5",
+        "operator": "==",
+        "value": 1
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "fairness",
+        "value": 9
+      }
+    ],
+    "explanation": "Fairness weight 1.2 | debt_b5==0 & rival_queue_b5==1 -> fairness=9"
+  },
+  {
+    "id": "R191",
+    "name": "Fairness weight 1.3",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 54,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "debt_b5",
+        "operator": "==",
+        "value": 0
+      },
+      {
+        "fact": "rival_queue_b5",
+        "operator": "==",
+        "value": 2
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "fairness",
+        "value": 6
+      }
+    ],
+    "explanation": "Fairness weight 1.3 | debt_b5==0 & rival_queue_b5==2 -> fairness=6"
+  },
+  {
+    "id": "R192",
+    "name": "Fairness weight 1.4",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 54,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "debt_b5",
+        "operator": "==",
+        "value": 0
+      },
+      {
+        "fact": "rival_queue_b5",
+        "operator": "==",
+        "value": 3
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "fairness",
+        "value": 3
+      }
+    ],
+    "explanation": "Fairness weight 1.4 | debt_b5==0 & rival_queue_b5==3 -> fairness=3"
+  },
+  {
+    "id": "R193",
+    "name": "Fairness weight 1.5",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 54,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "debt_b5",
+        "operator": "==",
+        "value": 0
+      },
+      {
+        "fact": "rival_queue_b5",
+        "operator": "==",
+        "value": 4
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "fairness",
+        "value": 0
+      }
+    ],
+    "explanation": "Fairness weight 1.5 | debt_b5==0 & rival_queue_b5==4 -> fairness=0"
+  },
+  {
+    "id": "R194",
+    "name": "Fairness weight 2.1",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 54,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "debt_b5",
+        "operator": "==",
+        "value": 1
+      },
+      {
+        "fact": "rival_queue_b5",
+        "operator": "==",
+        "value": 0
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "fairness",
+        "value": 21
+      }
+    ],
+    "explanation": "Fairness weight 2.1 | debt_b5==1 & rival_queue_b5==0 -> fairness=21"
+  },
+  {
+    "id": "R195",
+    "name": "Fairness weight 2.2",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 54,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "debt_b5",
+        "operator": "==",
+        "value": 1
+      },
+      {
+        "fact": "rival_queue_b5",
+        "operator": "==",
+        "value": 1
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "fairness",
+        "value": 18
+      }
+    ],
+    "explanation": "Fairness weight 2.2 | debt_b5==1 & rival_queue_b5==1 -> fairness=18"
+  },
+  {
+    "id": "R196",
+    "name": "Fairness weight 2.3",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 54,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "debt_b5",
+        "operator": "==",
+        "value": 1
+      },
+      {
+        "fact": "rival_queue_b5",
+        "operator": "==",
+        "value": 2
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "fairness",
+        "value": 15
+      }
+    ],
+    "explanation": "Fairness weight 2.3 | debt_b5==1 & rival_queue_b5==2 -> fairness=15"
+  },
+  {
+    "id": "R197",
+    "name": "Fairness weight 2.4",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 54,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "debt_b5",
+        "operator": "==",
+        "value": 1
+      },
+      {
+        "fact": "rival_queue_b5",
+        "operator": "==",
+        "value": 3
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "fairness",
+        "value": 12
+      }
+    ],
+    "explanation": "Fairness weight 2.4 | debt_b5==1 & rival_queue_b5==3 -> fairness=12"
+  },
+  {
+    "id": "R198",
+    "name": "Fairness weight 2.5",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 54,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "debt_b5",
+        "operator": "==",
+        "value": 1
+      },
+      {
+        "fact": "rival_queue_b5",
+        "operator": "==",
+        "value": 4
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "fairness",
+        "value": 9
+      }
+    ],
+    "explanation": "Fairness weight 2.5 | debt_b5==1 & rival_queue_b5==4 -> fairness=9"
+  },
+  {
+    "id": "R199",
+    "name": "Fairness weight 3.1",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 54,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "debt_b5",
+        "operator": "==",
+        "value": 2
+      },
+      {
+        "fact": "rival_queue_b5",
+        "operator": "==",
+        "value": 0
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "fairness",
+        "value": 30
+      }
+    ],
+    "explanation": "Fairness weight 3.1 | debt_b5==2 & rival_queue_b5==0 -> fairness=30"
+  },
+  {
+    "id": "R200",
+    "name": "Fairness weight 3.2",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 54,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "debt_b5",
+        "operator": "==",
+        "value": 2
+      },
+      {
+        "fact": "rival_queue_b5",
+        "operator": "==",
+        "value": 1
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "fairness",
+        "value": 27
+      }
+    ],
+    "explanation": "Fairness weight 3.2 | debt_b5==2 & rival_queue_b5==1 -> fairness=27"
+  },
+  {
+    "id": "R201",
+    "name": "Fairness weight 3.3",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 54,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "debt_b5",
+        "operator": "==",
+        "value": 2
+      },
+      {
+        "fact": "rival_queue_b5",
+        "operator": "==",
+        "value": 2
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "fairness",
+        "value": 24
+      }
+    ],
+    "explanation": "Fairness weight 3.3 | debt_b5==2 & rival_queue_b5==2 -> fairness=24"
+  },
+  {
+    "id": "R202",
+    "name": "Fairness weight 3.4",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 54,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "debt_b5",
+        "operator": "==",
+        "value": 2
+      },
+      {
+        "fact": "rival_queue_b5",
+        "operator": "==",
+        "value": 3
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "fairness",
+        "value": 21
+      }
+    ],
+    "explanation": "Fairness weight 3.4 | debt_b5==2 & rival_queue_b5==3 -> fairness=21"
+  },
+  {
+    "id": "R203",
+    "name": "Fairness weight 3.5",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 54,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "debt_b5",
+        "operator": "==",
+        "value": 2
+      },
+      {
+        "fact": "rival_queue_b5",
+        "operator": "==",
+        "value": 4
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "fairness",
+        "value": 18
+      }
+    ],
+    "explanation": "Fairness weight 3.5 | debt_b5==2 & rival_queue_b5==4 -> fairness=18"
+  },
+  {
+    "id": "R204",
+    "name": "Fairness weight 4.1",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 54,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "debt_b5",
+        "operator": "==",
+        "value": 3
+      },
+      {
+        "fact": "rival_queue_b5",
+        "operator": "==",
+        "value": 0
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "fairness",
+        "value": 39
+      }
+    ],
+    "explanation": "Fairness weight 4.1 | debt_b5==3 & rival_queue_b5==0 -> fairness=39"
+  },
+  {
+    "id": "R205",
+    "name": "Fairness weight 4.2",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 54,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "debt_b5",
+        "operator": "==",
+        "value": 3
+      },
+      {
+        "fact": "rival_queue_b5",
+        "operator": "==",
+        "value": 1
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "fairness",
+        "value": 36
+      }
+    ],
+    "explanation": "Fairness weight 4.2 | debt_b5==3 & rival_queue_b5==1 -> fairness=36"
+  },
+  {
+    "id": "R206",
+    "name": "Coordinate arriving platoon",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 63,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incoming",
+        "operator": ">=",
+        "value": 6
+      },
+      {
+        "fact": "green_here",
+        "operator": "==",
+        "value": false
+      },
+      {
+        "fact": "free_slots",
+        "operator": ">=",
+        "value": 6
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "request_phase",
+        "value": "SERVE"
+      }
+    ],
+    "explanation": "Coordinate arriving platoon | incoming>=6 & green_here==false & free_slots>=6 -> request_phase=SERVE"
+  },
+  {
+    "id": "R207",
+    "name": "Fairness weight 4.3",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 54,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "debt_b5",
+        "operator": "==",
+        "value": 3
+      },
+      {
+        "fact": "rival_queue_b5",
+        "operator": "==",
+        "value": 2
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "fairness",
+        "value": 33
+      }
+    ],
+    "explanation": "Fairness weight 4.3 | debt_b5==3 & rival_queue_b5==2 -> fairness=33"
+  },
+  {
+    "id": "R208",
+    "name": "Fairness weight 4.4",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 54,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "debt_b5",
+        "operator": "==",
+        "value": 3
+      },
+      {
+        "fact": "rival_queue_b5",
+        "operator": "==",
+        "value": 3
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "fairness",
+        "value": 30
+      }
+    ],
+    "explanation": "Fairness weight 4.4 | debt_b5==3 & rival_queue_b5==3 -> fairness=30"
+  },
+  {
+    "id": "R209",
+    "name": "Fairness weight 4.5",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 54,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "debt_b5",
+        "operator": "==",
+        "value": 3
+      },
+      {
+        "fact": "rival_queue_b5",
+        "operator": "==",
+        "value": 4
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "fairness",
+        "value": 27
+      }
+    ],
+    "explanation": "Fairness weight 4.5 | debt_b5==3 & rival_queue_b5==4 -> fairness=27"
+  },
+  {
+    "id": "R210",
+    "name": "Fairness weight 5.1",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 54,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "debt_b5",
+        "operator": "==",
+        "value": 4
+      },
+      {
+        "fact": "rival_queue_b5",
+        "operator": "==",
+        "value": 0
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "fairness",
+        "value": 48
+      }
+    ],
+    "explanation": "Fairness weight 5.1 | debt_b5==4 & rival_queue_b5==0 -> fairness=48"
+  },
+  {
+    "id": "R211",
+    "name": "Fairness weight 5.2",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 54,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "debt_b5",
+        "operator": "==",
+        "value": 4
+      },
+      {
+        "fact": "rival_queue_b5",
+        "operator": "==",
+        "value": 1
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "fairness",
+        "value": 45
+      }
+    ],
+    "explanation": "Fairness weight 5.2 | debt_b5==4 & rival_queue_b5==1 -> fairness=45"
+  },
+  {
+    "id": "R212",
+    "name": "Fairness weight 5.3",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 54,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "debt_b5",
+        "operator": "==",
+        "value": 4
+      },
+      {
+        "fact": "rival_queue_b5",
+        "operator": "==",
+        "value": 2
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "fairness",
+        "value": 42
+      }
+    ],
+    "explanation": "Fairness weight 5.3 | debt_b5==4 & rival_queue_b5==2 -> fairness=42"
+  },
+  {
+    "id": "R213",
+    "name": "Fairness weight 5.4",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 54,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "debt_b5",
+        "operator": "==",
+        "value": 4
+      },
+      {
+        "fact": "rival_queue_b5",
+        "operator": "==",
+        "value": 3
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "fairness",
+        "value": 39
+      }
+    ],
+    "explanation": "Fairness weight 5.4 | debt_b5==4 & rival_queue_b5==3 -> fairness=39"
+  },
+  {
+    "id": "R214",
+    "name": "Fairness weight 5.5",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 54,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "debt_b5",
+        "operator": "==",
+        "value": 4
+      },
+      {
+        "fact": "rival_queue_b5",
+        "operator": "==",
+        "value": 4
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "fairness",
+        "value": 36
+      }
+    ],
+    "explanation": "Fairness weight 5.5 | debt_b5==4 & rival_queue_b5==4 -> fairness=36"
+  },
+  {
+    "id": "R215",
+    "name": "Platoon credit 216, free slots >= 10",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 55,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incoming_b5",
+        "operator": "==",
+        "value": 0
+      },
+      {
+        "fact": "constraint_b5",
+        "operator": "==",
+        "value": 1
+      },
+      {
+        "fact": "free_slots",
+        "operator": ">=",
+        "value": 10
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "credit",
+        "value": 10
+      }
+    ],
+    "explanation": "Platoon credit 216, free slots >= 10 | incoming_b5==0 & constraint_b5==1 & free_slots>=10 -> credit=10"
+  },
+  {
+    "id": "R216",
+    "name": "Platoon credit 216, free slots < 10",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 55,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incoming_b5",
+        "operator": "==",
+        "value": 0
+      },
+      {
+        "fact": "constraint_b5",
+        "operator": "==",
+        "value": 1
+      },
+      {
+        "fact": "free_slots",
+        "operator": "<",
+        "value": 10
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "credit",
+        "value": 9
+      }
+    ],
+    "explanation": "Platoon credit 216, free slots < 10 | incoming_b5==0 & constraint_b5==1 & free_slots<10 -> credit=9"
+  },
+  {
+    "id": "R217",
+    "name": "Platoon credit 217, free slots < 6",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 55,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incoming_b5",
+        "operator": "==",
+        "value": 0
+      },
+      {
+        "fact": "constraint_b5",
+        "operator": "==",
+        "value": 2
+      },
+      {
+        "fact": "free_slots",
+        "operator": "<",
+        "value": 6
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "credit",
+        "value": 6
+      }
+    ],
+    "explanation": "Platoon credit 217, free slots < 6 | incoming_b5==0 & constraint_b5==2 & free_slots<6 -> credit=6"
+  },
+  {
+    "id": "R218",
+    "name": "Platoon credit 218, free slots < 2",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 55,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incoming_b5",
+        "operator": "==",
+        "value": 0
+      },
+      {
+        "fact": "constraint_b5",
+        "operator": "==",
+        "value": 3
+      },
+      {
+        "fact": "free_slots",
+        "operator": "<",
+        "value": 2
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "credit",
+        "value": 3
+      }
+    ],
+    "explanation": "Platoon credit 218, free slots < 2 | incoming_b5==0 & constraint_b5==3 & free_slots<2 -> credit=3"
+  },
+  {
+    "id": "R219",
+    "name": "Platoon credit 1.5",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 55,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incoming_b5",
+        "operator": "==",
+        "value": 0
+      },
+      {
+        "fact": "constraint_b5",
+        "operator": "==",
+        "value": 4
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "credit",
+        "value": 0
+      }
+    ],
+    "explanation": "Platoon credit 1.5 | incoming_b5==0 & constraint_b5==4 -> credit=0"
+  },
+  {
+    "id": "R220",
+    "name": "Platoon credit 217, free slots >= 6",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 55,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incoming_b5",
+        "operator": "==",
+        "value": 0
+      },
+      {
+        "fact": "constraint_b5",
+        "operator": "==",
+        "value": 2
+      },
+      {
+        "fact": "free_slots",
+        "operator": ">=",
+        "value": 6
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "credit",
+        "value": 7
+      }
+    ],
+    "explanation": "Platoon credit 217, free slots >= 6 | incoming_b5==0 & constraint_b5==2 & free_slots>=6 -> credit=7"
+  },
+  {
+    "id": "R221",
+    "name": "Platoon credit 218, free slots >= 2",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 55,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incoming_b5",
+        "operator": "==",
+        "value": 0
+      },
+      {
+        "fact": "constraint_b5",
+        "operator": "==",
+        "value": 3
+      },
+      {
+        "fact": "free_slots",
+        "operator": ">=",
+        "value": 2
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "credit",
+        "value": 4
+      }
+    ],
+    "explanation": "Platoon credit 218, free slots >= 2 | incoming_b5==0 & constraint_b5==3 & free_slots>=2 -> credit=4"
+  },
+  {
+    "id": "R222",
+    "name": "Platoon credit 222, free slots < 10",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 55,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incoming_b5",
+        "operator": "==",
+        "value": 1
+      },
+      {
+        "fact": "constraint_b5",
+        "operator": "==",
+        "value": 2
+      },
+      {
+        "fact": "free_slots",
+        "operator": "<",
+        "value": 10
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "credit",
+        "value": 12
+      }
+    ],
+    "explanation": "Platoon credit 222, free slots < 10 | incoming_b5==1 & constraint_b5==2 & free_slots<10 -> credit=12"
+  },
+  {
+    "id": "R223",
+    "name": "Platoon credit 223, free slots < 4",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 55,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incoming_b5",
+        "operator": "==",
+        "value": 1
+      },
+      {
+        "fact": "constraint_b5",
+        "operator": "==",
+        "value": 3
+      },
+      {
+        "fact": "free_slots",
+        "operator": "<",
+        "value": 4
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "credit",
+        "value": 9
+      }
+    ],
+    "explanation": "Platoon credit 223, free slots < 4 | incoming_b5==1 & constraint_b5==3 & free_slots<4 -> credit=9"
+  },
+  {
+    "id": "R224",
+    "name": "Platoon credit 2.5",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 55,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incoming_b5",
+        "operator": "==",
+        "value": 1
+      },
+      {
+        "fact": "constraint_b5",
+        "operator": "==",
+        "value": 4
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "credit",
+        "value": 6
+      }
+    ],
+    "explanation": "Platoon credit 2.5 | incoming_b5==1 & constraint_b5==4 -> credit=6"
+  },
+  {
+    "id": "R225",
+    "name": "Platoon credit 222, free slots >= 10",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 55,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incoming_b5",
+        "operator": "==",
+        "value": 1
+      },
+      {
+        "fact": "constraint_b5",
+        "operator": "==",
+        "value": 2
+      },
+      {
+        "fact": "free_slots",
+        "operator": ">=",
+        "value": 10
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "credit",
+        "value": 13
+      }
+    ],
+    "explanation": "Platoon credit 222, free slots >= 10 | incoming_b5==1 & constraint_b5==2 & free_slots>=10 -> credit=13"
+  },
+  {
+    "id": "R226",
+    "name": "Platoon credit 223, free slots >= 4",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 55,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incoming_b5",
+        "operator": "==",
+        "value": 1
+      },
+      {
+        "fact": "constraint_b5",
+        "operator": "==",
+        "value": 3
+      },
+      {
+        "fact": "free_slots",
+        "operator": ">=",
+        "value": 4
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "credit",
+        "value": 10
+      }
+    ],
+    "explanation": "Platoon credit 223, free slots >= 4 | incoming_b5==1 & constraint_b5==3 & free_slots>=4 -> credit=10"
+  },
+  {
+    "id": "R227",
+    "name": "Platoon credit 227, free slots < 10",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 55,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incoming_b5",
+        "operator": "==",
+        "value": 2
+      },
+      {
+        "fact": "constraint_b5",
+        "operator": "==",
+        "value": 2
+      },
+      {
+        "fact": "free_slots",
+        "operator": "<",
+        "value": 10
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "credit",
+        "value": 18
+      }
+    ],
+    "explanation": "Platoon credit 227, free slots < 10 | incoming_b5==2 & constraint_b5==2 & free_slots<10 -> credit=18"
+  },
+  {
+    "id": "R228",
+    "name": "Platoon credit 228, free slots < 6",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 55,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incoming_b5",
+        "operator": "==",
+        "value": 2
+      },
+      {
+        "fact": "constraint_b5",
+        "operator": "==",
+        "value": 3
+      },
+      {
+        "fact": "free_slots",
+        "operator": "<",
+        "value": 6
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "credit",
+        "value": 15
+      }
+    ],
+    "explanation": "Platoon credit 228, free slots < 6 | incoming_b5==2 & constraint_b5==3 & free_slots<6 -> credit=15"
+  },
+  {
+    "id": "R229",
+    "name": "Platoon credit 3.5",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 55,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incoming_b5",
+        "operator": "==",
+        "value": 2
+      },
+      {
+        "fact": "constraint_b5",
+        "operator": "==",
+        "value": 4
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "credit",
+        "value": 12
+      }
+    ],
+    "explanation": "Platoon credit 3.5 | incoming_b5==2 & constraint_b5==4 -> credit=12"
+  },
+  {
+    "id": "R230",
+    "name": "Platoon credit 227, free slots >= 10",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 55,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incoming_b5",
+        "operator": "==",
+        "value": 2
+      },
+      {
+        "fact": "constraint_b5",
+        "operator": "==",
+        "value": 2
+      },
+      {
+        "fact": "free_slots",
+        "operator": ">=",
+        "value": 10
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "credit",
+        "value": 19
+      }
+    ],
+    "explanation": "Platoon credit 227, free slots >= 10 | incoming_b5==2 & constraint_b5==2 & free_slots>=10 -> credit=19"
+  },
+  {
+    "id": "R231",
+    "name": "Platoon credit 228, free slots >= 6",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 55,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incoming_b5",
+        "operator": "==",
+        "value": 2
+      },
+      {
+        "fact": "constraint_b5",
+        "operator": "==",
+        "value": 3
+      },
+      {
+        "fact": "free_slots",
+        "operator": ">=",
+        "value": 6
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "credit",
+        "value": 16
+      }
+    ],
+    "explanation": "Platoon credit 228, free slots >= 6 | incoming_b5==2 & constraint_b5==3 & free_slots>=6 -> credit=16"
+  },
+  {
+    "id": "R232",
+    "name": "Platoon credit 233, free slots >= 6",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 55,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incoming_b5",
+        "operator": "==",
+        "value": 3
+      },
+      {
+        "fact": "constraint_b5",
+        "operator": "==",
+        "value": 3
+      },
+      {
+        "fact": "free_slots",
+        "operator": ">=",
+        "value": 6
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "credit",
+        "value": 22
+      }
+    ],
+    "explanation": "Platoon credit 233, free slots >= 6 | incoming_b5==3 & constraint_b5==3 & free_slots>=6 -> credit=22"
+  },
+  {
+    "id": "R233",
+    "name": "Platoon credit 233, free slots < 6",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 55,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incoming_b5",
+        "operator": "==",
+        "value": 3
+      },
+      {
+        "fact": "constraint_b5",
+        "operator": "==",
+        "value": 3
+      },
+      {
+        "fact": "free_slots",
+        "operator": "<",
+        "value": 6
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "credit",
+        "value": 21
+      }
+    ],
+    "explanation": "Platoon credit 233, free slots < 6 | incoming_b5==3 & constraint_b5==3 & free_slots<6 -> credit=21"
+  },
+  {
+    "id": "R234",
+    "name": "Platoon credit 234, free slots < 4",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 55,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incoming_b5",
+        "operator": "==",
+        "value": 3
+      },
+      {
+        "fact": "constraint_b5",
+        "operator": "==",
+        "value": 4
+      },
+      {
+        "fact": "free_slots",
+        "operator": "<",
+        "value": 4
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "credit",
+        "value": 18
+      }
+    ],
+    "explanation": "Platoon credit 234, free slots < 4 | incoming_b5==3 & constraint_b5==4 & free_slots<4 -> credit=18"
+  },
+  {
+    "id": "R235",
+    "name": "Platoon credit 234, free slots >= 4",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 55,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incoming_b5",
+        "operator": "==",
+        "value": 3
+      },
+      {
+        "fact": "constraint_b5",
+        "operator": "==",
+        "value": 4
+      },
+      {
+        "fact": "free_slots",
+        "operator": ">=",
+        "value": 4
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "credit",
+        "value": 19
+      }
+    ],
+    "explanation": "Platoon credit 234, free slots >= 4 | incoming_b5==3 & constraint_b5==4 & free_slots>=4 -> credit=19"
+  },
+  {
+    "id": "R236",
+    "name": "Platoon credit 238, free slots >= 10",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 55,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incoming_b5",
+        "operator": "==",
+        "value": 4
+      },
+      {
+        "fact": "constraint_b5",
+        "operator": "==",
+        "value": 3
+      },
+      {
+        "fact": "free_slots",
+        "operator": ">=",
+        "value": 10
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "credit",
+        "value": 28
+      }
+    ],
+    "explanation": "Platoon credit 238, free slots >= 10 | incoming_b5==4 & constraint_b5==3 & free_slots>=10 -> credit=28"
+  },
+  {
+    "id": "R237",
+    "name": "Platoon credit 239, free slots >= 4",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 55,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incoming_b5",
+        "operator": "==",
+        "value": 4
+      },
+      {
+        "fact": "constraint_b5",
+        "operator": "==",
+        "value": 4
+      },
+      {
+        "fact": "free_slots",
+        "operator": ">=",
+        "value": 4
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "credit",
+        "value": 25
+      }
+    ],
+    "explanation": "Platoon credit 239, free slots >= 4 | incoming_b5==4 & constraint_b5==4 & free_slots>=4 -> credit=25"
+  },
+  {
+    "id": "R238",
+    "name": "Platoon credit 238, free slots < 10",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 55,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incoming_b5",
+        "operator": "==",
+        "value": 4
+      },
+      {
+        "fact": "constraint_b5",
+        "operator": "==",
+        "value": 3
+      },
+      {
+        "fact": "free_slots",
+        "operator": "<",
+        "value": 10
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "credit",
+        "value": 27
+      }
+    ],
+    "explanation": "Platoon credit 238, free slots < 10 | incoming_b5==4 & constraint_b5==3 & free_slots<10 -> credit=27"
+  },
+  {
+    "id": "R239",
+    "name": "Platoon credit 239, free slots < 4",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 55,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "incoming_b5",
+        "operator": "==",
+        "value": 4
+      },
+      {
+        "fact": "constraint_b5",
+        "operator": "==",
+        "value": 4
+      },
+      {
+        "fact": "free_slots",
+        "operator": "<",
+        "value": 4
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "credit",
+        "value": 24
+      }
+    ],
+    "explanation": "Platoon credit 239, free slots < 4 | incoming_b5==4 & constraint_b5==4 & free_slots<4 -> credit=24"
+  },
+  {
+    "id": "R240",
+    "name": "Restore default rotation",
+    "category": "signal_management",
+    "scope": "approach",
+    "priority": 40,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "axis_count",
+        "operator": "==",
+        "value": 0
+      },
+      {
+        "fact": "rival_queue",
+        "operator": "==",
+        "value": 0
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "request_phase",
+        "value": "IDLE"
+      }
+    ],
+    "explanation": "Restore default rotation | axis_count==0 & rival_queue==0 -> request_phase=IDLE"
+  }
+]

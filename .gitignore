@@ -16,3 +16,5 @@ coverage/
 .env.*
 !.env.example
 .DS_Store
+
+/backend/runtime/knowledge/

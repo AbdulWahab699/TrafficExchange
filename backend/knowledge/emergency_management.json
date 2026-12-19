@@ -1,0 +1,2982 @@
+[
+  {
+    "id": "R241",
+    "name": "Ambulance detection",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 92,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "ambulance_present",
+        "operator": "==",
+        "value": true
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "emergency_active",
+        "value": true
+      }
+    ],
+    "explanation": "Ambulance detection | ambulance_present==true -> emergency_active=true"
+  },
+  {
+    "id": "R242",
+    "name": "Notify next junction",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 90,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "has_next",
+        "operator": "==",
+        "value": true
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "notify_next",
+        "value": true
+      }
+    ],
+    "explanation": "Notify next junction | emergency_active==true & has_next==true -> notify_next=true"
+  },
+  {
+    "id": "R243",
+    "name": "Prepare corridor",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 89,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "advance_notice",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "free_slots",
+        "operator": ">=",
+        "value": 3
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "prepare",
+        "value": true
+      }
+    ],
+    "explanation": "Prepare corridor | advance_notice==true & free_slots>=3 -> prepare=true"
+  },
+  {
+    "id": "R244",
+    "name": "Blocked ambulance exit",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 98,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "free_slots",
+        "operator": "==",
+        "value": 0
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "emergency_state",
+        "value": "BLOCKED"
+      }
+    ],
+    "explanation": "Blocked ambulance exit | emergency_active==true & free_slots==0 -> emergency_state=BLOCKED"
+  },
+  {
+    "id": "R245",
+    "name": "Closed emergency route",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 99,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "road_status",
+        "operator": "==",
+        "value": "CLOSED"
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "emergency_state",
+        "value": "DIVERSION_NEEDED"
+      }
+    ],
+    "explanation": "Closed emergency route | emergency_active==true & road_status==CLOSED -> emergency_state=DIVERSION_NEEDED"
+  },
+  {
+    "id": "R246",
+    "name": "Hold ambulance at conflict",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 96,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "intersection_clear",
+        "operator": "==",
+        "value": false
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "emergency_hold",
+        "value": true
+      }
+    ],
+    "explanation": "Hold ambulance at conflict | emergency_active==true & intersection_clear==false -> emergency_hold=true"
+  },
+  {
+    "id": "R247",
+    "name": "Clear lead queue",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 91,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ahead",
+        "operator": ">",
+        "value": 0
+      },
+      {
+        "fact": "free_slots",
+        "operator": ">=",
+        "value": 3
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "clear_queue",
+        "value": true
+      }
+    ],
+    "explanation": "Clear lead queue | emergency_active==true & ahead>0 & free_slots>=3 -> clear_queue=true"
+  },
+  {
+    "id": "R248",
+    "name": "Immediate ambulance arrival",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 94,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ambulance_eta",
+        "operator": "<=",
+        "value": 3
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "urgent",
+        "value": true
+      }
+    ],
+    "explanation": "Immediate ambulance arrival | emergency_active==true & ambulance_eta<=3 -> urgent=true"
+  },
+  {
+    "id": "R249",
+    "name": "Resolve simultaneous arrivals",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 93,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "rival_emergency",
+        "operator": "==",
+        "value": true
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "arbitrate",
+        "value": true
+      }
+    ],
+    "explanation": "Resolve simultaneous arrivals | emergency_active==true & rival_emergency==true -> arbitrate=true"
+  },
+  {
+    "id": "R250",
+    "name": "Preclear lead 1.1",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 87,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ahead_b5",
+        "operator": "==",
+        "value": 0
+      },
+      {
+        "fact": "ambulance_eta_b5",
+        "operator": "==",
+        "value": 0
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "lead_s",
+        "value": 4
+      }
+    ],
+    "explanation": "Preclear lead 1.1 | emergency_active==true & ahead_b5==0 & ambulance_eta_b5==0 -> lead_s=4"
+  },
+  {
+    "id": "R251",
+    "name": "Preclear lead 1.2",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 87,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ahead_b5",
+        "operator": "==",
+        "value": 0
+      },
+      {
+        "fact": "ambulance_eta_b5",
+        "operator": "==",
+        "value": 1
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "lead_s",
+        "value": 5
+      }
+    ],
+    "explanation": "Preclear lead 1.2 | emergency_active==true & ahead_b5==0 & ambulance_eta_b5==1 -> lead_s=5"
+  },
+  {
+    "id": "R252",
+    "name": "Preclear lead 1.3",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 87,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ahead_b5",
+        "operator": "==",
+        "value": 0
+      },
+      {
+        "fact": "ambulance_eta_b5",
+        "operator": "==",
+        "value": 2
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "lead_s",
+        "value": 6
+      }
+    ],
+    "explanation": "Preclear lead 1.3 | emergency_active==true & ahead_b5==0 & ambulance_eta_b5==2 -> lead_s=6"
+  },
+  {
+    "id": "R253",
+    "name": "Preclear lead 1.4",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 87,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ahead_b5",
+        "operator": "==",
+        "value": 0
+      },
+      {
+        "fact": "ambulance_eta_b5",
+        "operator": "==",
+        "value": 3
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "lead_s",
+        "value": 7
+      }
+    ],
+    "explanation": "Preclear lead 1.4 | emergency_active==true & ahead_b5==0 & ambulance_eta_b5==3 -> lead_s=7"
+  },
+  {
+    "id": "R254",
+    "name": "Preclear lead 1.5",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 87,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ahead_b5",
+        "operator": "==",
+        "value": 0
+      },
+      {
+        "fact": "ambulance_eta_b5",
+        "operator": "==",
+        "value": 4
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "lead_s",
+        "value": 8
+      }
+    ],
+    "explanation": "Preclear lead 1.5 | emergency_active==true & ahead_b5==0 & ambulance_eta_b5==4 -> lead_s=8"
+  },
+  {
+    "id": "R255",
+    "name": "Preclear lead 2.1",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 87,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ahead_b5",
+        "operator": "==",
+        "value": 1
+      },
+      {
+        "fact": "ambulance_eta_b5",
+        "operator": "==",
+        "value": 0
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "lead_s",
+        "value": 7
+      }
+    ],
+    "explanation": "Preclear lead 2.1 | emergency_active==true & ahead_b5==1 & ambulance_eta_b5==0 -> lead_s=7"
+  },
+  {
+    "id": "R256",
+    "name": "Preclear lead 2.2",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 87,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ahead_b5",
+        "operator": "==",
+        "value": 1
+      },
+      {
+        "fact": "ambulance_eta_b5",
+        "operator": "==",
+        "value": 1
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "lead_s",
+        "value": 8
+      }
+    ],
+    "explanation": "Preclear lead 2.2 | emergency_active==true & ahead_b5==1 & ambulance_eta_b5==1 -> lead_s=8"
+  },
+  {
+    "id": "R257",
+    "name": "Preclear lead 2.3",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 87,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ahead_b5",
+        "operator": "==",
+        "value": 1
+      },
+      {
+        "fact": "ambulance_eta_b5",
+        "operator": "==",
+        "value": 2
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "lead_s",
+        "value": 9
+      }
+    ],
+    "explanation": "Preclear lead 2.3 | emergency_active==true & ahead_b5==1 & ambulance_eta_b5==2 -> lead_s=9"
+  },
+  {
+    "id": "R258",
+    "name": "Preclear lead 2.4",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 87,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ahead_b5",
+        "operator": "==",
+        "value": 1
+      },
+      {
+        "fact": "ambulance_eta_b5",
+        "operator": "==",
+        "value": 3
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "lead_s",
+        "value": 10
+      }
+    ],
+    "explanation": "Preclear lead 2.4 | emergency_active==true & ahead_b5==1 & ambulance_eta_b5==3 -> lead_s=10"
+  },
+  {
+    "id": "R259",
+    "name": "Preclear lead 2.5",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 87,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ahead_b5",
+        "operator": "==",
+        "value": 1
+      },
+      {
+        "fact": "ambulance_eta_b5",
+        "operator": "==",
+        "value": 4
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "lead_s",
+        "value": 11
+      }
+    ],
+    "explanation": "Preclear lead 2.5 | emergency_active==true & ahead_b5==1 & ambulance_eta_b5==4 -> lead_s=11"
+  },
+  {
+    "id": "R260",
+    "name": "Preclear lead 3.1",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 87,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ahead_b5",
+        "operator": "==",
+        "value": 2
+      },
+      {
+        "fact": "ambulance_eta_b5",
+        "operator": "==",
+        "value": 0
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "lead_s",
+        "value": 10
+      }
+    ],
+    "explanation": "Preclear lead 3.1 | emergency_active==true & ahead_b5==2 & ambulance_eta_b5==0 -> lead_s=10"
+  },
+  {
+    "id": "R261",
+    "name": "Preclear lead 3.2",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 87,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ahead_b5",
+        "operator": "==",
+        "value": 2
+      },
+      {
+        "fact": "ambulance_eta_b5",
+        "operator": "==",
+        "value": 1
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "lead_s",
+        "value": 11
+      }
+    ],
+    "explanation": "Preclear lead 3.2 | emergency_active==true & ahead_b5==2 & ambulance_eta_b5==1 -> lead_s=11"
+  },
+  {
+    "id": "R262",
+    "name": "Preclear lead 3.3",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 87,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ahead_b5",
+        "operator": "==",
+        "value": 2
+      },
+      {
+        "fact": "ambulance_eta_b5",
+        "operator": "==",
+        "value": 2
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "lead_s",
+        "value": 12
+      }
+    ],
+    "explanation": "Preclear lead 3.3 | emergency_active==true & ahead_b5==2 & ambulance_eta_b5==2 -> lead_s=12"
+  },
+  {
+    "id": "R263",
+    "name": "Preclear lead 3.4",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 87,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ahead_b5",
+        "operator": "==",
+        "value": 2
+      },
+      {
+        "fact": "ambulance_eta_b5",
+        "operator": "==",
+        "value": 3
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "lead_s",
+        "value": 13
+      }
+    ],
+    "explanation": "Preclear lead 3.4 | emergency_active==true & ahead_b5==2 & ambulance_eta_b5==3 -> lead_s=13"
+  },
+  {
+    "id": "R264",
+    "name": "Preclear lead 3.5",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 87,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ahead_b5",
+        "operator": "==",
+        "value": 2
+      },
+      {
+        "fact": "ambulance_eta_b5",
+        "operator": "==",
+        "value": 4
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "lead_s",
+        "value": 14
+      }
+    ],
+    "explanation": "Preclear lead 3.5 | emergency_active==true & ahead_b5==2 & ambulance_eta_b5==4 -> lead_s=14"
+  },
+  {
+    "id": "R265",
+    "name": "Preclear lead 4.1",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 87,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ahead_b5",
+        "operator": "==",
+        "value": 3
+      },
+      {
+        "fact": "ambulance_eta_b5",
+        "operator": "==",
+        "value": 0
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "lead_s",
+        "value": 13
+      }
+    ],
+    "explanation": "Preclear lead 4.1 | emergency_active==true & ahead_b5==3 & ambulance_eta_b5==0 -> lead_s=13"
+  },
+  {
+    "id": "R266",
+    "name": "Preclear lead 4.2",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 87,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ahead_b5",
+        "operator": "==",
+        "value": 3
+      },
+      {
+        "fact": "ambulance_eta_b5",
+        "operator": "==",
+        "value": 1
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "lead_s",
+        "value": 14
+      }
+    ],
+    "explanation": "Preclear lead 4.2 | emergency_active==true & ahead_b5==3 & ambulance_eta_b5==1 -> lead_s=14"
+  },
+  {
+    "id": "R267",
+    "name": "Emergency phase request",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 95,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ambulance_eta",
+        "operator": "<=",
+        "value": 10
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "request_phase",
+        "value": "EMERGENCY"
+      }
+    ],
+    "explanation": "Emergency phase request | emergency_active==true & ambulance_eta<=10 -> request_phase=EMERGENCY"
+  },
+  {
+    "id": "R268",
+    "name": "Preclear lead 4.3",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 87,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ahead_b5",
+        "operator": "==",
+        "value": 3
+      },
+      {
+        "fact": "ambulance_eta_b5",
+        "operator": "==",
+        "value": 2
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "lead_s",
+        "value": 15
+      }
+    ],
+    "explanation": "Preclear lead 4.3 | emergency_active==true & ahead_b5==3 & ambulance_eta_b5==2 -> lead_s=15"
+  },
+  {
+    "id": "R269",
+    "name": "Preclear lead 4.4",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 87,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ahead_b5",
+        "operator": "==",
+        "value": 3
+      },
+      {
+        "fact": "ambulance_eta_b5",
+        "operator": "==",
+        "value": 3
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "lead_s",
+        "value": 16
+      }
+    ],
+    "explanation": "Preclear lead 4.4 | emergency_active==true & ahead_b5==3 & ambulance_eta_b5==3 -> lead_s=16"
+  },
+  {
+    "id": "R270",
+    "name": "Preclear lead 4.5",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 87,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ahead_b5",
+        "operator": "==",
+        "value": 3
+      },
+      {
+        "fact": "ambulance_eta_b5",
+        "operator": "==",
+        "value": 4
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "lead_s",
+        "value": 17
+      }
+    ],
+    "explanation": "Preclear lead 4.5 | emergency_active==true & ahead_b5==3 & ambulance_eta_b5==4 -> lead_s=17"
+  },
+  {
+    "id": "R271",
+    "name": "Preclear lead 5.1",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 87,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ahead_b5",
+        "operator": "==",
+        "value": 4
+      },
+      {
+        "fact": "ambulance_eta_b5",
+        "operator": "==",
+        "value": 0
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "lead_s",
+        "value": 16
+      }
+    ],
+    "explanation": "Preclear lead 5.1 | emergency_active==true & ahead_b5==4 & ambulance_eta_b5==0 -> lead_s=16"
+  },
+  {
+    "id": "R272",
+    "name": "Preclear lead 5.2",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 87,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ahead_b5",
+        "operator": "==",
+        "value": 4
+      },
+      {
+        "fact": "ambulance_eta_b5",
+        "operator": "==",
+        "value": 1
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "lead_s",
+        "value": 17
+      }
+    ],
+    "explanation": "Preclear lead 5.2 | emergency_active==true & ahead_b5==4 & ambulance_eta_b5==1 -> lead_s=17"
+  },
+  {
+    "id": "R273",
+    "name": "Preclear lead 5.3",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 87,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ahead_b5",
+        "operator": "==",
+        "value": 4
+      },
+      {
+        "fact": "ambulance_eta_b5",
+        "operator": "==",
+        "value": 2
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "lead_s",
+        "value": 18
+      }
+    ],
+    "explanation": "Preclear lead 5.3 | emergency_active==true & ahead_b5==4 & ambulance_eta_b5==2 -> lead_s=18"
+  },
+  {
+    "id": "R274",
+    "name": "Preclear lead 5.4",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 87,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ahead_b5",
+        "operator": "==",
+        "value": 4
+      },
+      {
+        "fact": "ambulance_eta_b5",
+        "operator": "==",
+        "value": 3
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "lead_s",
+        "value": 19
+      }
+    ],
+    "explanation": "Preclear lead 5.4 | emergency_active==true & ahead_b5==4 & ambulance_eta_b5==3 -> lead_s=19"
+  },
+  {
+    "id": "R275",
+    "name": "Preclear lead 5.5",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 87,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ahead_b5",
+        "operator": "==",
+        "value": 4
+      },
+      {
+        "fact": "ambulance_eta_b5",
+        "operator": "==",
+        "value": 4
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "lead_s",
+        "value": 20
+      }
+    ],
+    "explanation": "Preclear lead 5.5 | emergency_active==true & ahead_b5==4 & ambulance_eta_b5==4 -> lead_s=20"
+  },
+  {
+    "id": "R276",
+    "name": "Emergency tie score 1.1",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 88,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ambulance_eta_b5",
+        "operator": "==",
+        "value": 0
+      },
+      {
+        "fact": "waiting_time_b5",
+        "operator": "==",
+        "value": 0
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "rescue_rank",
+        "value": 60
+      }
+    ],
+    "explanation": "Emergency tie score 1.1 | emergency_active==true & ambulance_eta_b5==0 & waiting_time_b5==0 -> rescue_rank=60"
+  },
+  {
+    "id": "R277",
+    "name": "Emergency tie score 1.2",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 88,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ambulance_eta_b5",
+        "operator": "==",
+        "value": 0
+      },
+      {
+        "fact": "waiting_time_b5",
+        "operator": "==",
+        "value": 1
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "rescue_rank",
+        "value": 66
+      }
+    ],
+    "explanation": "Emergency tie score 1.2 | emergency_active==true & ambulance_eta_b5==0 & waiting_time_b5==1 -> rescue_rank=66"
+  },
+  {
+    "id": "R278",
+    "name": "Emergency tie score 1.3",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 88,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ambulance_eta_b5",
+        "operator": "==",
+        "value": 0
+      },
+      {
+        "fact": "waiting_time_b5",
+        "operator": "==",
+        "value": 2
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "rescue_rank",
+        "value": 72
+      }
+    ],
+    "explanation": "Emergency tie score 1.3 | emergency_active==true & ambulance_eta_b5==0 & waiting_time_b5==2 -> rescue_rank=72"
+  },
+  {
+    "id": "R279",
+    "name": "Emergency tie score 1.4",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 88,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ambulance_eta_b5",
+        "operator": "==",
+        "value": 0
+      },
+      {
+        "fact": "waiting_time_b5",
+        "operator": "==",
+        "value": 3
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "rescue_rank",
+        "value": 78
+      }
+    ],
+    "explanation": "Emergency tie score 1.4 | emergency_active==true & ambulance_eta_b5==0 & waiting_time_b5==3 -> rescue_rank=78"
+  },
+  {
+    "id": "R280",
+    "name": "Emergency tie score 1.5",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 88,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ambulance_eta_b5",
+        "operator": "==",
+        "value": 0
+      },
+      {
+        "fact": "waiting_time_b5",
+        "operator": "==",
+        "value": 4
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "rescue_rank",
+        "value": 84
+      }
+    ],
+    "explanation": "Emergency tie score 1.5 | emergency_active==true & ambulance_eta_b5==0 & waiting_time_b5==4 -> rescue_rank=84"
+  },
+  {
+    "id": "R281",
+    "name": "Emergency tie score 2.1",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 88,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ambulance_eta_b5",
+        "operator": "==",
+        "value": 1
+      },
+      {
+        "fact": "waiting_time_b5",
+        "operator": "==",
+        "value": 0
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "rescue_rank",
+        "value": 48
+      }
+    ],
+    "explanation": "Emergency tie score 2.1 | emergency_active==true & ambulance_eta_b5==1 & waiting_time_b5==0 -> rescue_rank=48"
+  },
+  {
+    "id": "R282",
+    "name": "Emergency tie score 2.2",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 88,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ambulance_eta_b5",
+        "operator": "==",
+        "value": 1
+      },
+      {
+        "fact": "waiting_time_b5",
+        "operator": "==",
+        "value": 1
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "rescue_rank",
+        "value": 54
+      }
+    ],
+    "explanation": "Emergency tie score 2.2 | emergency_active==true & ambulance_eta_b5==1 & waiting_time_b5==1 -> rescue_rank=54"
+  },
+  {
+    "id": "R283",
+    "name": "Emergency tie score 2.3",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 88,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ambulance_eta_b5",
+        "operator": "==",
+        "value": 1
+      },
+      {
+        "fact": "waiting_time_b5",
+        "operator": "==",
+        "value": 2
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "rescue_rank",
+        "value": 60
+      }
+    ],
+    "explanation": "Emergency tie score 2.3 | emergency_active==true & ambulance_eta_b5==1 & waiting_time_b5==2 -> rescue_rank=60"
+  },
+  {
+    "id": "R284",
+    "name": "Emergency tie score 2.4",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 88,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ambulance_eta_b5",
+        "operator": "==",
+        "value": 1
+      },
+      {
+        "fact": "waiting_time_b5",
+        "operator": "==",
+        "value": 3
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "rescue_rank",
+        "value": 66
+      }
+    ],
+    "explanation": "Emergency tie score 2.4 | emergency_active==true & ambulance_eta_b5==1 & waiting_time_b5==3 -> rescue_rank=66"
+  },
+  {
+    "id": "R285",
+    "name": "Emergency tie score 2.5",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 88,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ambulance_eta_b5",
+        "operator": "==",
+        "value": 1
+      },
+      {
+        "fact": "waiting_time_b5",
+        "operator": "==",
+        "value": 4
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "rescue_rank",
+        "value": 72
+      }
+    ],
+    "explanation": "Emergency tie score 2.5 | emergency_active==true & ambulance_eta_b5==1 & waiting_time_b5==4 -> rescue_rank=72"
+  },
+  {
+    "id": "R286",
+    "name": "Emergency tie score 3.1",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 88,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ambulance_eta_b5",
+        "operator": "==",
+        "value": 2
+      },
+      {
+        "fact": "waiting_time_b5",
+        "operator": "==",
+        "value": 0
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "rescue_rank",
+        "value": 36
+      }
+    ],
+    "explanation": "Emergency tie score 3.1 | emergency_active==true & ambulance_eta_b5==2 & waiting_time_b5==0 -> rescue_rank=36"
+  },
+  {
+    "id": "R287",
+    "name": "Emergency tie score 3.2",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 88,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ambulance_eta_b5",
+        "operator": "==",
+        "value": 2
+      },
+      {
+        "fact": "waiting_time_b5",
+        "operator": "==",
+        "value": 1
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "rescue_rank",
+        "value": 42
+      }
+    ],
+    "explanation": "Emergency tie score 3.2 | emergency_active==true & ambulance_eta_b5==2 & waiting_time_b5==1 -> rescue_rank=42"
+  },
+  {
+    "id": "R288",
+    "name": "Emergency tie score 3.3",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 88,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ambulance_eta_b5",
+        "operator": "==",
+        "value": 2
+      },
+      {
+        "fact": "waiting_time_b5",
+        "operator": "==",
+        "value": 2
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "rescue_rank",
+        "value": 48
+      }
+    ],
+    "explanation": "Emergency tie score 3.3 | emergency_active==true & ambulance_eta_b5==2 & waiting_time_b5==2 -> rescue_rank=48"
+  },
+  {
+    "id": "R289",
+    "name": "Emergency tie score 3.4",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 88,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ambulance_eta_b5",
+        "operator": "==",
+        "value": 2
+      },
+      {
+        "fact": "waiting_time_b5",
+        "operator": "==",
+        "value": 3
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "rescue_rank",
+        "value": 54
+      }
+    ],
+    "explanation": "Emergency tie score 3.4 | emergency_active==true & ambulance_eta_b5==2 & waiting_time_b5==3 -> rescue_rank=54"
+  },
+  {
+    "id": "R290",
+    "name": "Emergency tie score 3.5",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 88,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ambulance_eta_b5",
+        "operator": "==",
+        "value": 2
+      },
+      {
+        "fact": "waiting_time_b5",
+        "operator": "==",
+        "value": 4
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "rescue_rank",
+        "value": 60
+      }
+    ],
+    "explanation": "Emergency tie score 3.5 | emergency_active==true & ambulance_eta_b5==2 & waiting_time_b5==4 -> rescue_rank=60"
+  },
+  {
+    "id": "R291",
+    "name": "Emergency tie score 4.1",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 88,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ambulance_eta_b5",
+        "operator": "==",
+        "value": 3
+      },
+      {
+        "fact": "waiting_time_b5",
+        "operator": "==",
+        "value": 0
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "rescue_rank",
+        "value": 24
+      }
+    ],
+    "explanation": "Emergency tie score 4.1 | emergency_active==true & ambulance_eta_b5==3 & waiting_time_b5==0 -> rescue_rank=24"
+  },
+  {
+    "id": "R292",
+    "name": "Emergency tie score 4.2",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 88,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ambulance_eta_b5",
+        "operator": "==",
+        "value": 3
+      },
+      {
+        "fact": "waiting_time_b5",
+        "operator": "==",
+        "value": 1
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "rescue_rank",
+        "value": 30
+      }
+    ],
+    "explanation": "Emergency tie score 4.2 | emergency_active==true & ambulance_eta_b5==3 & waiting_time_b5==1 -> rescue_rank=30"
+  },
+  {
+    "id": "R293",
+    "name": "Emergency tie score 4.3",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 88,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ambulance_eta_b5",
+        "operator": "==",
+        "value": 3
+      },
+      {
+        "fact": "waiting_time_b5",
+        "operator": "==",
+        "value": 2
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "rescue_rank",
+        "value": 36
+      }
+    ],
+    "explanation": "Emergency tie score 4.3 | emergency_active==true & ambulance_eta_b5==3 & waiting_time_b5==2 -> rescue_rank=36"
+  },
+  {
+    "id": "R294",
+    "name": "Emergency tie score 4.4",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 88,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ambulance_eta_b5",
+        "operator": "==",
+        "value": 3
+      },
+      {
+        "fact": "waiting_time_b5",
+        "operator": "==",
+        "value": 3
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "rescue_rank",
+        "value": 42
+      }
+    ],
+    "explanation": "Emergency tie score 4.4 | emergency_active==true & ambulance_eta_b5==3 & waiting_time_b5==3 -> rescue_rank=42"
+  },
+  {
+    "id": "R295",
+    "name": "Emergency tie score 4.5",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 88,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ambulance_eta_b5",
+        "operator": "==",
+        "value": 3
+      },
+      {
+        "fact": "waiting_time_b5",
+        "operator": "==",
+        "value": 4
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "rescue_rank",
+        "value": 48
+      }
+    ],
+    "explanation": "Emergency tie score 4.5 | emergency_active==true & ambulance_eta_b5==3 & waiting_time_b5==4 -> rescue_rank=48"
+  },
+  {
+    "id": "R296",
+    "name": "Emergency tie score 5.1",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 88,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ambulance_eta_b5",
+        "operator": "==",
+        "value": 4
+      },
+      {
+        "fact": "waiting_time_b5",
+        "operator": "==",
+        "value": 0
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "rescue_rank",
+        "value": 12
+      }
+    ],
+    "explanation": "Emergency tie score 5.1 | emergency_active==true & ambulance_eta_b5==4 & waiting_time_b5==0 -> rescue_rank=12"
+  },
+  {
+    "id": "R297",
+    "name": "Emergency tie score 5.2",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 88,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ambulance_eta_b5",
+        "operator": "==",
+        "value": 4
+      },
+      {
+        "fact": "waiting_time_b5",
+        "operator": "==",
+        "value": 1
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "rescue_rank",
+        "value": 18
+      }
+    ],
+    "explanation": "Emergency tie score 5.2 | emergency_active==true & ambulance_eta_b5==4 & waiting_time_b5==1 -> rescue_rank=18"
+  },
+  {
+    "id": "R298",
+    "name": "Emergency tie score 5.3",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 88,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ambulance_eta_b5",
+        "operator": "==",
+        "value": 4
+      },
+      {
+        "fact": "waiting_time_b5",
+        "operator": "==",
+        "value": 2
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "rescue_rank",
+        "value": 24
+      }
+    ],
+    "explanation": "Emergency tie score 5.3 | emergency_active==true & ambulance_eta_b5==4 & waiting_time_b5==2 -> rescue_rank=24"
+  },
+  {
+    "id": "R299",
+    "name": "Emergency tie score 5.4",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 88,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ambulance_eta_b5",
+        "operator": "==",
+        "value": 4
+      },
+      {
+        "fact": "waiting_time_b5",
+        "operator": "==",
+        "value": 3
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "rescue_rank",
+        "value": 30
+      }
+    ],
+    "explanation": "Emergency tie score 5.4 | emergency_active==true & ambulance_eta_b5==4 & waiting_time_b5==3 -> rescue_rank=30"
+  },
+  {
+    "id": "R300",
+    "name": "Emergency tie score 5.5",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 88,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ambulance_eta_b5",
+        "operator": "==",
+        "value": 4
+      },
+      {
+        "fact": "waiting_time_b5",
+        "operator": "==",
+        "value": 4
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "rescue_rank",
+        "value": 36
+      }
+    ],
+    "explanation": "Emergency tie score 5.5 | emergency_active==true & ambulance_eta_b5==4 & waiting_time_b5==4 -> rescue_rank=36"
+  },
+  {
+    "id": "R301",
+    "name": "Reservation duration 1.1",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 86,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ahead_b5",
+        "operator": "==",
+        "value": 0
+      },
+      {
+        "fact": "free_slots_b5",
+        "operator": "==",
+        "value": 0
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "reserve_s",
+        "value": 14
+      }
+    ],
+    "explanation": "Reservation duration 1.1 | emergency_active==true & ahead_b5==0 & free_slots_b5==0 -> reserve_s=14"
+  },
+  {
+    "id": "R302",
+    "name": "Reservation duration 1.2",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 86,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ahead_b5",
+        "operator": "==",
+        "value": 0
+      },
+      {
+        "fact": "free_slots_b5",
+        "operator": "==",
+        "value": 1
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "reserve_s",
+        "value": 12
+      }
+    ],
+    "explanation": "Reservation duration 1.2 | emergency_active==true & ahead_b5==0 & free_slots_b5==1 -> reserve_s=12"
+  },
+  {
+    "id": "R303",
+    "name": "Reservation duration 1.3",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 86,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ahead_b5",
+        "operator": "==",
+        "value": 0
+      },
+      {
+        "fact": "free_slots_b5",
+        "operator": "==",
+        "value": 2
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "reserve_s",
+        "value": 10
+      }
+    ],
+    "explanation": "Reservation duration 1.3 | emergency_active==true & ahead_b5==0 & free_slots_b5==2 -> reserve_s=10"
+  },
+  {
+    "id": "R304",
+    "name": "Reservation duration 1.4",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 86,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ahead_b5",
+        "operator": "==",
+        "value": 0
+      },
+      {
+        "fact": "free_slots_b5",
+        "operator": "==",
+        "value": 3
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "reserve_s",
+        "value": 8
+      }
+    ],
+    "explanation": "Reservation duration 1.4 | emergency_active==true & ahead_b5==0 & free_slots_b5==3 -> reserve_s=8"
+  },
+  {
+    "id": "R305",
+    "name": "Reservation duration 1.5",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 86,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ahead_b5",
+        "operator": "==",
+        "value": 0
+      },
+      {
+        "fact": "free_slots_b5",
+        "operator": "==",
+        "value": 4
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "reserve_s",
+        "value": 6
+      }
+    ],
+    "explanation": "Reservation duration 1.5 | emergency_active==true & ahead_b5==0 & free_slots_b5==4 -> reserve_s=6"
+  },
+  {
+    "id": "R306",
+    "name": "Reservation duration 2.1",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 86,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ahead_b5",
+        "operator": "==",
+        "value": 1
+      },
+      {
+        "fact": "free_slots_b5",
+        "operator": "==",
+        "value": 0
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "reserve_s",
+        "value": 17
+      }
+    ],
+    "explanation": "Reservation duration 2.1 | emergency_active==true & ahead_b5==1 & free_slots_b5==0 -> reserve_s=17"
+  },
+  {
+    "id": "R307",
+    "name": "Reservation duration 2.2",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 86,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ahead_b5",
+        "operator": "==",
+        "value": 1
+      },
+      {
+        "fact": "free_slots_b5",
+        "operator": "==",
+        "value": 1
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "reserve_s",
+        "value": 15
+      }
+    ],
+    "explanation": "Reservation duration 2.2 | emergency_active==true & ahead_b5==1 & free_slots_b5==1 -> reserve_s=15"
+  },
+  {
+    "id": "R308",
+    "name": "Reservation duration 2.3",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 86,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ahead_b5",
+        "operator": "==",
+        "value": 1
+      },
+      {
+        "fact": "free_slots_b5",
+        "operator": "==",
+        "value": 2
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "reserve_s",
+        "value": 13
+      }
+    ],
+    "explanation": "Reservation duration 2.3 | emergency_active==true & ahead_b5==1 & free_slots_b5==2 -> reserve_s=13"
+  },
+  {
+    "id": "R309",
+    "name": "Reservation duration 2.4",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 86,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ahead_b5",
+        "operator": "==",
+        "value": 1
+      },
+      {
+        "fact": "free_slots_b5",
+        "operator": "==",
+        "value": 3
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "reserve_s",
+        "value": 11
+      }
+    ],
+    "explanation": "Reservation duration 2.4 | emergency_active==true & ahead_b5==1 & free_slots_b5==3 -> reserve_s=11"
+  },
+  {
+    "id": "R310",
+    "name": "Corridor handoff",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 91,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "ambulance_passed",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "has_next",
+        "operator": "==",
+        "value": true
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "handoff",
+        "value": true
+      }
+    ],
+    "explanation": "Corridor handoff | ambulance_passed==true & has_next==true -> handoff=true"
+  },
+  {
+    "id": "R311",
+    "name": "Reservation duration 2.5",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 86,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ahead_b5",
+        "operator": "==",
+        "value": 1
+      },
+      {
+        "fact": "free_slots_b5",
+        "operator": "==",
+        "value": 4
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "reserve_s",
+        "value": 9
+      }
+    ],
+    "explanation": "Reservation duration 2.5 | emergency_active==true & ahead_b5==1 & free_slots_b5==4 -> reserve_s=9"
+  },
+  {
+    "id": "R312",
+    "name": "Reservation duration 3.1",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 86,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ahead_b5",
+        "operator": "==",
+        "value": 2
+      },
+      {
+        "fact": "free_slots_b5",
+        "operator": "==",
+        "value": 0
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "reserve_s",
+        "value": 20
+      }
+    ],
+    "explanation": "Reservation duration 3.1 | emergency_active==true & ahead_b5==2 & free_slots_b5==0 -> reserve_s=20"
+  },
+  {
+    "id": "R313",
+    "name": "Reservation duration 3.2",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 86,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ahead_b5",
+        "operator": "==",
+        "value": 2
+      },
+      {
+        "fact": "free_slots_b5",
+        "operator": "==",
+        "value": 1
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "reserve_s",
+        "value": 18
+      }
+    ],
+    "explanation": "Reservation duration 3.2 | emergency_active==true & ahead_b5==2 & free_slots_b5==1 -> reserve_s=18"
+  },
+  {
+    "id": "R314",
+    "name": "Reservation duration 3.3",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 86,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ahead_b5",
+        "operator": "==",
+        "value": 2
+      },
+      {
+        "fact": "free_slots_b5",
+        "operator": "==",
+        "value": 2
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "reserve_s",
+        "value": 16
+      }
+    ],
+    "explanation": "Reservation duration 3.3 | emergency_active==true & ahead_b5==2 & free_slots_b5==2 -> reserve_s=16"
+  },
+  {
+    "id": "R315",
+    "name": "Reservation duration 3.4",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 86,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ahead_b5",
+        "operator": "==",
+        "value": 2
+      },
+      {
+        "fact": "free_slots_b5",
+        "operator": "==",
+        "value": 3
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "reserve_s",
+        "value": 14
+      }
+    ],
+    "explanation": "Reservation duration 3.4 | emergency_active==true & ahead_b5==2 & free_slots_b5==3 -> reserve_s=14"
+  },
+  {
+    "id": "R316",
+    "name": "Reservation duration 3.5",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 86,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ahead_b5",
+        "operator": "==",
+        "value": 2
+      },
+      {
+        "fact": "free_slots_b5",
+        "operator": "==",
+        "value": 4
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "reserve_s",
+        "value": 12
+      }
+    ],
+    "explanation": "Reservation duration 3.5 | emergency_active==true & ahead_b5==2 & free_slots_b5==4 -> reserve_s=12"
+  },
+  {
+    "id": "R317",
+    "name": "Reservation duration 4.1",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 86,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ahead_b5",
+        "operator": "==",
+        "value": 3
+      },
+      {
+        "fact": "free_slots_b5",
+        "operator": "==",
+        "value": 0
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "reserve_s",
+        "value": 23
+      }
+    ],
+    "explanation": "Reservation duration 4.1 | emergency_active==true & ahead_b5==3 & free_slots_b5==0 -> reserve_s=23"
+  },
+  {
+    "id": "R318",
+    "name": "Emergency phase release",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 88,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "ambulance_passed",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "pending_emergencies",
+        "operator": "==",
+        "value": 0
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "release",
+        "value": true
+      }
+    ],
+    "explanation": "Emergency phase release | ambulance_passed==true & pending_emergencies==0 -> release=true"
+  },
+  {
+    "id": "R319",
+    "name": "Retain second request",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 89,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "ambulance_passed",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "pending_emergencies",
+        "operator": ">",
+        "value": 0
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "retain",
+        "value": true
+      }
+    ],
+    "explanation": "Retain second request | ambulance_passed==true & pending_emergencies>0 -> retain=true"
+  },
+  {
+    "id": "R320",
+    "name": "Cancel stale reservation",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 90,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "reservation_expired",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ambulance_present",
+        "operator": "==",
+        "value": false
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "cancel",
+        "value": true
+      }
+    ],
+    "explanation": "Cancel stale reservation | reservation_expired==true & ambulance_present==false -> cancel=true"
+  },
+  {
+    "id": "R321",
+    "name": "Reservation duration 4.2",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 86,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ahead_b5",
+        "operator": "==",
+        "value": 3
+      },
+      {
+        "fact": "free_slots_b5",
+        "operator": "==",
+        "value": 1
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "reserve_s",
+        "value": 21
+      }
+    ],
+    "explanation": "Reservation duration 4.2 | emergency_active==true & ahead_b5==3 & free_slots_b5==1 -> reserve_s=21"
+  },
+  {
+    "id": "R322",
+    "name": "Reservation duration 4.3",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 86,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ahead_b5",
+        "operator": "==",
+        "value": 3
+      },
+      {
+        "fact": "free_slots_b5",
+        "operator": "==",
+        "value": 2
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "reserve_s",
+        "value": 19
+      }
+    ],
+    "explanation": "Reservation duration 4.3 | emergency_active==true & ahead_b5==3 & free_slots_b5==2 -> reserve_s=19"
+  },
+  {
+    "id": "R323",
+    "name": "Reservation duration 4.4",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 86,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ahead_b5",
+        "operator": "==",
+        "value": 3
+      },
+      {
+        "fact": "free_slots_b5",
+        "operator": "==",
+        "value": 3
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "reserve_s",
+        "value": 17
+      }
+    ],
+    "explanation": "Reservation duration 4.4 | emergency_active==true & ahead_b5==3 & free_slots_b5==3 -> reserve_s=17"
+  },
+  {
+    "id": "R324",
+    "name": "Reservation duration 4.5",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 86,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ahead_b5",
+        "operator": "==",
+        "value": 3
+      },
+      {
+        "fact": "free_slots_b5",
+        "operator": "==",
+        "value": 4
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "reserve_s",
+        "value": 15
+      }
+    ],
+    "explanation": "Reservation duration 4.5 | emergency_active==true & ahead_b5==3 & free_slots_b5==4 -> reserve_s=15"
+  },
+  {
+    "id": "R325",
+    "name": "Reservation duration 5.1",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 86,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ahead_b5",
+        "operator": "==",
+        "value": 4
+      },
+      {
+        "fact": "free_slots_b5",
+        "operator": "==",
+        "value": 0
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "reserve_s",
+        "value": 26
+      }
+    ],
+    "explanation": "Reservation duration 5.1 | emergency_active==true & ahead_b5==4 & free_slots_b5==0 -> reserve_s=26"
+  },
+  {
+    "id": "R326",
+    "name": "Reservation duration 5.2",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 86,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ahead_b5",
+        "operator": "==",
+        "value": 4
+      },
+      {
+        "fact": "free_slots_b5",
+        "operator": "==",
+        "value": 1
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "reserve_s",
+        "value": 24
+      }
+    ],
+    "explanation": "Reservation duration 5.2 | emergency_active==true & ahead_b5==4 & free_slots_b5==1 -> reserve_s=24"
+  },
+  {
+    "id": "R327",
+    "name": "Reservation duration 5.3",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 86,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ahead_b5",
+        "operator": "==",
+        "value": 4
+      },
+      {
+        "fact": "free_slots_b5",
+        "operator": "==",
+        "value": 2
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "reserve_s",
+        "value": 22
+      }
+    ],
+    "explanation": "Reservation duration 5.3 | emergency_active==true & ahead_b5==4 & free_slots_b5==2 -> reserve_s=22"
+  },
+  {
+    "id": "R328",
+    "name": "Reservation duration 5.4",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 86,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ahead_b5",
+        "operator": "==",
+        "value": 4
+      },
+      {
+        "fact": "free_slots_b5",
+        "operator": "==",
+        "value": 3
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "reserve_s",
+        "value": 20
+      }
+    ],
+    "explanation": "Reservation duration 5.4 | emergency_active==true & ahead_b5==4 & free_slots_b5==3 -> reserve_s=20"
+  },
+  {
+    "id": "R329",
+    "name": "Reservation duration 5.5",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 86,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "emergency_active",
+        "operator": "==",
+        "value": true
+      },
+      {
+        "fact": "ahead_b5",
+        "operator": "==",
+        "value": 4
+      },
+      {
+        "fact": "free_slots_b5",
+        "operator": "==",
+        "value": 4
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "reserve_s",
+        "value": 18
+      }
+    ],
+    "explanation": "Reservation duration 5.5 | emergency_active==true & ahead_b5==4 & free_slots_b5==4 -> reserve_s=18"
+  },
+  {
+    "id": "R330",
+    "name": "Hospital arrival",
+    "category": "emergency_management",
+    "scope": "approach",
+    "priority": 88,
+    "enabled": true,
+    "logic": "AND",
+    "conditions": [
+      {
+        "fact": "at_hospital",
+        "operator": "==",
+        "value": true
+      }
+    ],
+    "actions": [
+      {
+        "type": "SET_FACT",
+        "fact": "journey_state",
+        "value": "DELIVERED"
+      }
+    ],
+    "explanation": "Hospital arrival | at_hospital==true -> journey_state=DELIVERED"
+  }
+]
