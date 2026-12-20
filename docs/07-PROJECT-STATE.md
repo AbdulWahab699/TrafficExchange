@@ -146,3 +146,104 @@ verification and explicit M03 planning authorization. No push authorized.
 - backend/tools/audit_knowledge.py
 - backend/tools/initialize_knowledge.py
 - docs/07-PROJECT-STATE.md
+
+## M03 through M10 | 20 December 2026
+
+This entry supersedes earlier pending-work notes. The preceding verified
+commit on main is 4b296ef84583d531561eb25de845d1faa9173c52 (M02).
+The finalization report records the resulting commit and tree.
+
+### Delivered scope
+
+- M03 implements forward chaining, arbitration, provenance and captured history.
+  The emergency scope repair was verified with two successive ambulances.
+- M04 and M05 implement a four-junction simulation, guarded signal timing,
+  adaptive control, emergency priority and incident recovery.
+- M06 provides local HTTP commands, rule operations and WebSocket snapshots.
+- M07 through M09 provide the Command Center, Knowledge Base and AI Inspector.
+  Use Start-TrafficMind.cmd with the built frontend.
+- M10 adds verification evidence and release documentation. Its external
+  PowerShell runner, screenshots, logs and runtime store stay outside Git.
+
+### Windows evidence
+
+The operator supplied M10-20261220-094307-575.log and the corresponding
+evidence summary. The SHA-256 of the reported SHA256.txt manifest was
+74da93fd27b1cecacaa022b8e5bf6013c0dc7fbf888a742a952e1e9975021319.
+
+- 540 pytest cases passed. Ruff, mypy, pip, frontend checks, tests and
+  production build passed. All three isolated browser replays passed.
+- 410 positive and 410 negative matcher probes passed. Two seeded replays
+  observed 189 rules fired or selected. The other 221 remain unobserved.
+- At 90 seconds, fixed control completed 39 of 73 trips with 16.64 s mean
+  wait. Adaptive control completed 45 with 17.67 s mean wait. Both completed
+  73 by 240 seconds. These results are specific to this demand schedule.
+- The 900-second 1x run at 55% demand advanced 899.7 simulated seconds.
+  It recorded 1,009 completed, 79 active and 903 pending. No page errors,
+  disconnects or snapshot invariant failures were observed during load.
+  Mean snapshot rate was 8.59/s and the longest gap was 372 ms.
+  Sampled server and harness RSS peaked at 99.3 MiB. Page JS heap peaked
+  at 12.2 MiB. Headless animation callbacks averaged 59.95/s.
+- Visible fullscreen performance and physically disconnected startup remain
+  unverified. Decision-table counting is subject to instructor review.
+  This classroom simulation does not establish real-road safety.
+
+### Consolidated changes
+
+The 54 application paths verified in M10 follow. This checkpoint and README.md
+are the two documentation updates made during finalization.
+
+- Start-TrafficMind.cmd
+- backend/app/api/__init__.py
+- backend/app/api/contracts.py
+- backend/app/api/runtime.py
+- backend/app/api/server.py
+- backend/app/api/views.py
+- backend/app/blackboard/contracts.py
+- backend/app/blackboard/memory.py
+- backend/app/blackboard/provenance.py
+- backend/app/inference/__init__.py
+- backend/app/inference/agenda.py
+- backend/app/inference/controller.py
+- backend/app/inference/coverage.py
+- backend/app/inference/engine.py
+- backend/app/inference/matcher.py
+- backend/app/inference/trace.py
+- backend/app/simulation/__init__.py
+- backend/app/simulation/adaptive.py
+- backend/app/simulation/network.py
+- backend/app/simulation/policy.py
+- backend/app/simulation/sensors.py
+- backend/app/simulation/signals.py
+- backend/app/simulation/world.py
+- backend/pyproject.toml
+- backend/requirements.lock
+- backend/tests/test_adaptive.py
+- backend/tests/test_api.py
+- backend/tests/test_inference.py
+- backend/tests/test_simulation.py
+- backend/tools/__init__.py
+- backend/tools/audit_inference.py
+- backend/tools/command_center.py
+- backend/tools/verify_dashboard.py
+- backend/tools/verify_inspector.py
+- backend/tools/verify_knowledge_ui.py
+- frontend/public/fonts/Inter-OFL.txt
+- frontend/public/fonts/Inter_400Regular.woff
+- frontend/public/fonts/Inter_700Bold.woff
+- frontend/public/fonts/SpaceGrotesk-OFL.txt
+- frontend/public/fonts/SpaceGrotesk_400Regular.woff
+- frontend/public/fonts/SpaceGrotesk_700Bold.woff
+- frontend/src/App.test.tsx
+- frontend/src/App.tsx
+- frontend/src/City.tsx
+- frontend/src/Editor.tsx
+- frontend/src/Inspector.tsx
+- frontend/src/Knowledge.tsx
+- frontend/src/facts.json
+- frontend/src/index.css
+- frontend/src/inspector.css
+- frontend/src/knowledge.css
+- frontend/src/live.ts
+- frontend/src/roads.ts
+- frontend/src/rules.ts

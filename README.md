@@ -1,9 +1,45 @@
 # TrafficMind
 
-M01 provides the Python package, React foundation screen and test runners.
-There is no simulation, API, rule loader or live telemetry in this milestone.
-The seven documents in docs are unchanged handoff references. The original
-checkpoint stays unchanged until separate acceptance and finalization.
+TrafficMind is a classroom expert system for four connected intersections.
+Python simulates traffic and evaluates rules. React and PixiJS render the
+Command Center, Knowledge Base and AI Inspector.
+
+## Launch on Windows
+
+On a configured machine, double-click `Start-TrafficMind.cmd`. The server
+opens http://127.0.0.1:8000 in your browser. Press Play to start and Ctrl+C
+in the server window to stop. Run only one instance.
+
+For a fresh checkout, restore both environments as shown below. Then run
+these commands from the project root before using the launcher.
+
+```powershell
+Push-Location backend
+try {
+    & ..\.venv\Scripts\python.exe -m tools.initialize_knowledge
+    if ($LASTEXITCODE) { throw 'Knowledge initialization failed' }
+} finally { Pop-Location }
+Push-Location frontend
+try {
+    npm.cmd run build
+    if ($LASTEXITCODE) { throw 'Frontend build failed' }
+} finally { Pop-Location }
+.\Start-TrafficMind.cmd
+```
+
+Rebuild after frontend edits. Saved rule changes survive reset. Keep the
+ignored runtime directory backed up separately.
+
+## Demonstration
+
+Select a junction and spawn an ambulance. View reasoning opens a captured
+cycle. Inspect the winning proposal, the operand values and controller
+feedback. Freezing the Inspector leaves the simulation clock running.
+The Knowledge Base editor publishes a new revision on save.
+
+See docs/07-PROJECT-STATE.md for the M10 measurements, limits and evidence
+locations. The external M10 rehearsal script and machine-specific verification
+outputs are separate from the application source.
 
 ## Windows development
 
@@ -28,9 +64,9 @@ Run backend checks from backend using the isolated interpreter.
 Set-Location backend
 ..\.venv\Scripts\python.exe -m pip check
 ..\.venv\Scripts\python.exe -m pytest -q
-..\.venv\Scripts\python.exe -m ruff check app tests
-..\.venv\Scripts\python.exe -m ruff format --check app tests
-..\.venv\Scripts\python.exe -m mypy app tests
+..\.venv\Scripts\python.exe -m ruff check app tests tools
+..\.venv\Scripts\python.exe -m ruff format --check app tests tools
+..\.venv\Scripts\python.exe -m mypy app tests tools
 Set-Location ..
 ```
 
@@ -46,10 +82,7 @@ npm.cmd run build
 Set-Location ..
 ```
 
-For a manual preview run `npm.cmd run dev` inside frontend. Stop with Ctrl+C.
-The installer leaves no preview process running. Local verification reports,
-virtual environments, caches and generated output are ignored by Git.
-Review the installation report before accepting a milestone.
+Local reports, virtual environments, caches and generated builds are ignored.
 
 ## M02 knowledge and working memory
 
@@ -107,5 +140,5 @@ One Blackboard instance covers one run, cycle, junction and approach. Supply
 one immutable Revision, a Scope and observed measurements. Missing observations
 stay unknown. Band values are derived on insertion. Use write to record already
 authorized evidence with supporting Fact objects from the same instance, view
-for a snapshot, and freeze to seal the cycle. Matching, activation, arbitration,
-defaulting after producer stages and timed coordination are deferred.
+for a snapshot, and freeze to seal the cycle. The inference engine matches and arbitrates proposals. The simulator applies
+physical timing constraints and reports execution feedback.

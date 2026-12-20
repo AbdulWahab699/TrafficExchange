@@ -13,7 +13,7 @@ class Fact:
     revision: int
     name: str
     value: Value
-    source: Literal["sensor", "controller", "rule", "band"]
+    source: Literal["sensor", "controller", "rule", "band", "default"]
     source_id: str
     supports: tuple["Fact", ...] = ()
     ambulance_id: str | None = None

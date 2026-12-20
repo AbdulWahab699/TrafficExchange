@@ -1,0 +1,850 @@
+{
+  "vehicle_count": {
+    "kind": "int",
+    "write": false,
+    "min": 0,
+    "max": null,
+    "choices": [],
+    "ops": ["==", "!=", "<", "<=", ">", ">="]
+  },
+  "queue_length": {
+    "kind": "int",
+    "write": false,
+    "min": 0,
+    "max": null,
+    "choices": [],
+    "ops": ["==", "!=", "<", "<=", ">", ">="]
+  },
+  "arrivals": {
+    "kind": "int",
+    "write": false,
+    "min": 0,
+    "max": null,
+    "choices": [],
+    "ops": ["==", "!=", "<", "<=", ">", ">="]
+  },
+  "departures": {
+    "kind": "int",
+    "write": false,
+    "min": 0,
+    "max": null,
+    "choices": [],
+    "ops": ["==", "!=", "<", "<=", ">", ">="]
+  },
+  "incoming": {
+    "kind": "int",
+    "write": false,
+    "min": 0,
+    "max": null,
+    "choices": [],
+    "ops": ["==", "!=", "<", "<=", ">", ">="]
+  },
+  "free_slots": {
+    "kind": "int",
+    "write": false,
+    "min": 0,
+    "max": null,
+    "choices": [],
+    "ops": ["==", "!=", "<", "<=", ">", ">="]
+  },
+  "axis_count": {
+    "kind": "int",
+    "write": false,
+    "min": 0,
+    "max": null,
+    "choices": [],
+    "ops": ["==", "!=", "<", "<=", ">", ">="]
+  },
+  "rival_queue": {
+    "kind": "int",
+    "write": false,
+    "min": 0,
+    "max": null,
+    "choices": [],
+    "ops": ["==", "!=", "<", "<=", ">", ">="]
+  },
+  "ahead": {
+    "kind": "int",
+    "write": false,
+    "min": 0,
+    "max": null,
+    "choices": [],
+    "ops": ["==", "!=", "<", "<=", ">", ">="]
+  },
+  "pending_emergencies": {
+    "kind": "int",
+    "write": false,
+    "min": 0,
+    "max": null,
+    "choices": [],
+    "ops": ["==", "!=", "<", "<=", ">", ">="]
+  },
+  "waiting_time": {
+    "kind": "number",
+    "write": false,
+    "min": 0,
+    "max": null,
+    "choices": [],
+    "ops": ["==", "!=", "<", "<=", ">", ">="]
+  },
+  "red_age": {
+    "kind": "number",
+    "write": false,
+    "min": 0,
+    "max": null,
+    "choices": [],
+    "ops": ["==", "!=", "<", "<=", ">", ">="]
+  },
+  "elapsed": {
+    "kind": "number",
+    "write": false,
+    "min": 0,
+    "max": null,
+    "choices": [],
+    "ops": ["==", "!=", "<", "<=", ">", ">="]
+  },
+  "ambulance_eta": {
+    "kind": "number",
+    "write": false,
+    "min": 0,
+    "max": null,
+    "choices": [],
+    "ops": ["==", "!=", "<", "<=", ">", ">="]
+  },
+  "incident_age": {
+    "kind": "number",
+    "write": false,
+    "min": 0,
+    "max": null,
+    "choices": [],
+    "ops": ["==", "!=", "<", "<=", ">", ">="]
+  },
+  "occupancy": {
+    "kind": "number",
+    "write": false,
+    "min": 0,
+    "max": 100,
+    "choices": [],
+    "ops": ["==", "!=", "<", "<=", ">", ">="]
+  },
+  "green_here": {
+    "kind": "bool",
+    "write": false,
+    "min": 0,
+    "max": null,
+    "choices": [],
+    "ops": ["==", "!="]
+  },
+  "axis_blocked": {
+    "kind": "bool",
+    "write": false,
+    "min": 0,
+    "max": null,
+    "choices": [],
+    "ops": ["==", "!="]
+  },
+  "ambulance_present": {
+    "kind": "bool",
+    "write": false,
+    "min": 0,
+    "max": null,
+    "choices": [],
+    "ops": ["==", "!="]
+  },
+  "has_next": {
+    "kind": "bool",
+    "write": false,
+    "min": 0,
+    "max": null,
+    "choices": [],
+    "ops": ["==", "!="]
+  },
+  "advance_notice": {
+    "kind": "bool",
+    "write": false,
+    "min": 0,
+    "max": null,
+    "choices": [],
+    "ops": ["==", "!="]
+  },
+  "rival_emergency": {
+    "kind": "bool",
+    "write": false,
+    "min": 0,
+    "max": null,
+    "choices": [],
+    "ops": ["==", "!="]
+  },
+  "intersection_clear": {
+    "kind": "bool",
+    "write": false,
+    "min": 0,
+    "max": null,
+    "choices": [],
+    "ops": ["==", "!="]
+  },
+  "ambulance_passed": {
+    "kind": "bool",
+    "write": false,
+    "min": 0,
+    "max": null,
+    "choices": [],
+    "ops": ["==", "!="]
+  },
+  "at_hospital": {
+    "kind": "bool",
+    "write": false,
+    "min": 0,
+    "max": null,
+    "choices": [],
+    "ops": ["==", "!="]
+  },
+  "reservation_expired": {
+    "kind": "bool",
+    "write": false,
+    "min": 0,
+    "max": null,
+    "choices": [],
+    "ops": ["==", "!="]
+  },
+  "alternate_open": {
+    "kind": "bool",
+    "write": false,
+    "min": 0,
+    "max": null,
+    "choices": [],
+    "ops": ["==", "!="]
+  },
+  "just_cleared": {
+    "kind": "bool",
+    "write": false,
+    "min": 0,
+    "max": null,
+    "choices": [],
+    "ops": ["==", "!="]
+  },
+  "recovering": {
+    "kind": "bool",
+    "write": false,
+    "min": 0,
+    "max": null,
+    "choices": [],
+    "ops": ["==", "!="]
+  },
+  "incident": {
+    "kind": "enum",
+    "write": false,
+    "min": 0,
+    "max": null,
+    "choices": ["NONE", "PARTIAL", "FULL"],
+    "ops": ["==", "!="]
+  },
+  "pressure": {
+    "kind": "int",
+    "write": true,
+    "min": 0,
+    "max": 100,
+    "choices": [],
+    "ops": ["==", "!=", "<", "<=", ">", ">="]
+  },
+  "stress": {
+    "kind": "int",
+    "write": true,
+    "min": 0,
+    "max": 100,
+    "choices": [],
+    "ops": ["==", "!=", "<", "<=", ">", ">="]
+  },
+  "constraint": {
+    "kind": "int",
+    "write": true,
+    "min": 0,
+    "max": 100,
+    "choices": [],
+    "ops": ["==", "!=", "<", "<=", ">", ">="]
+  },
+  "debt": {
+    "kind": "int",
+    "write": true,
+    "min": 0,
+    "max": 100,
+    "choices": [],
+    "ops": ["==", "!=", "<", "<=", ">", ">="]
+  },
+  "rank": {
+    "kind": "int",
+    "write": true,
+    "min": 0,
+    "max": 100,
+    "choices": [],
+    "ops": ["==", "!=", "<", "<=", ">", ">="]
+  },
+  "fairness": {
+    "kind": "int",
+    "write": true,
+    "min": 0,
+    "max": 100,
+    "choices": [],
+    "ops": ["==", "!=", "<", "<=", ">", ">="]
+  },
+  "credit": {
+    "kind": "int",
+    "write": true,
+    "min": 0,
+    "max": 100,
+    "choices": [],
+    "ops": ["==", "!=", "<", "<=", ">", ">="]
+  },
+  "boost": {
+    "kind": "int",
+    "write": true,
+    "min": 0,
+    "max": 100,
+    "choices": [],
+    "ops": ["==", "!=", "<", "<=", ">", ">="]
+  },
+  "rescue_rank": {
+    "kind": "int",
+    "write": true,
+    "min": 0,
+    "max": 100,
+    "choices": [],
+    "ops": ["==", "!=", "<", "<=", ">", ">="]
+  },
+  "warning_score": {
+    "kind": "int",
+    "write": true,
+    "min": 0,
+    "max": 100,
+    "choices": [],
+    "ops": ["==", "!=", "<", "<=", ">", ">="]
+  },
+  "density_high": {
+    "kind": "bool",
+    "write": true,
+    "min": 0,
+    "max": null,
+    "choices": [],
+    "ops": ["==", "!="]
+  },
+  "growing": {
+    "kind": "bool",
+    "write": true,
+    "min": 0,
+    "max": null,
+    "choices": [],
+    "ops": ["==", "!="]
+  },
+  "skip": {
+    "kind": "bool",
+    "write": true,
+    "min": 0,
+    "max": null,
+    "choices": [],
+    "ops": ["==", "!="]
+  },
+  "emergency_active": {
+    "kind": "bool",
+    "write": true,
+    "min": 0,
+    "max": null,
+    "choices": [],
+    "ops": ["==", "!="]
+  },
+  "urgent": {
+    "kind": "bool",
+    "write": true,
+    "min": 0,
+    "max": null,
+    "choices": [],
+    "ops": ["==", "!="]
+  },
+  "arbitrate": {
+    "kind": "bool",
+    "write": true,
+    "min": 0,
+    "max": null,
+    "choices": [],
+    "ops": ["==", "!="]
+  },
+  "clear_queue": {
+    "kind": "bool",
+    "write": true,
+    "min": 0,
+    "max": null,
+    "choices": [],
+    "ops": ["==", "!="]
+  },
+  "prepare": {
+    "kind": "bool",
+    "write": true,
+    "min": 0,
+    "max": null,
+    "choices": [],
+    "ops": ["==", "!="]
+  },
+  "notify_next": {
+    "kind": "bool",
+    "write": true,
+    "min": 0,
+    "max": null,
+    "choices": [],
+    "ops": ["==", "!="]
+  },
+  "handoff": {
+    "kind": "bool",
+    "write": true,
+    "min": 0,
+    "max": null,
+    "choices": [],
+    "ops": ["==", "!="]
+  },
+  "cancel": {
+    "kind": "bool",
+    "write": true,
+    "min": 0,
+    "max": null,
+    "choices": [],
+    "ops": ["==", "!="]
+  },
+  "emergency_hold": {
+    "kind": "bool",
+    "write": true,
+    "min": 0,
+    "max": null,
+    "choices": [],
+    "ops": ["==", "!="]
+  },
+  "release": {
+    "kind": "bool",
+    "write": true,
+    "min": 0,
+    "max": null,
+    "choices": [],
+    "ops": ["==", "!="]
+  },
+  "retain": {
+    "kind": "bool",
+    "write": true,
+    "min": 0,
+    "max": null,
+    "choices": [],
+    "ops": ["==", "!="]
+  },
+  "divert_new": {
+    "kind": "bool",
+    "write": true,
+    "min": 0,
+    "max": null,
+    "choices": [],
+    "ops": ["==", "!="]
+  },
+  "spawn_hold": {
+    "kind": "bool",
+    "write": true,
+    "min": 0,
+    "max": null,
+    "choices": [],
+    "ops": ["==", "!="]
+  },
+  "start_recovery": {
+    "kind": "bool",
+    "write": true,
+    "min": 0,
+    "max": null,
+    "choices": [],
+    "ops": ["==", "!="]
+  },
+  "end_recovery": {
+    "kind": "bool",
+    "write": true,
+    "min": 0,
+    "max": null,
+    "choices": [],
+    "ops": ["==", "!="]
+  },
+  "green_s": {
+    "kind": "number",
+    "write": true,
+    "min": 8,
+    "max": 45,
+    "choices": [],
+    "ops": ["==", "!=", "<", "<=", ">", ">="]
+  },
+  "extra_s": {
+    "kind": "number",
+    "write": true,
+    "min": 0,
+    "max": 37,
+    "choices": [],
+    "ops": ["==", "!=", "<", "<=", ">", ">="]
+  },
+  "recovery_s": {
+    "kind": "number",
+    "write": true,
+    "min": 0,
+    "max": 30,
+    "choices": [],
+    "ops": ["==", "!=", "<", "<=", ">", ">="]
+  },
+  "headway_s": {
+    "kind": "number",
+    "write": true,
+    "min": 2,
+    "max": 30,
+    "choices": [],
+    "ops": ["==", "!=", "<", "<=", ">", ">="]
+  },
+  "lead_s": {
+    "kind": "number",
+    "write": true,
+    "min": 0,
+    "max": 60,
+    "choices": [],
+    "ops": ["==", "!=", "<", "<=", ">", ">="]
+  },
+  "reserve_s": {
+    "kind": "number",
+    "write": true,
+    "min": 1,
+    "max": 60,
+    "choices": [],
+    "ops": ["==", "!=", "<", "<=", ">", ">="]
+  },
+  "request_phase": {
+    "kind": "enum",
+    "write": true,
+    "min": 0,
+    "max": null,
+    "choices": ["SERVE", "HOLD", "EXTEND", "YIELD", "IDLE", "EMERGENCY"],
+    "ops": ["==", "!="]
+  },
+  "entry": {
+    "kind": "enum",
+    "write": true,
+    "min": 0,
+    "max": null,
+    "choices": ["NORMAL", "METER", "STOP"],
+    "ops": ["==", "!="]
+  },
+  "road_status": {
+    "kind": "enum",
+    "write": true,
+    "min": 0,
+    "max": null,
+    "choices": ["OPEN", "RESTRICTED", "CLOSED"],
+    "ops": ["==", "!="]
+  },
+  "congestion": {
+    "kind": "enum",
+    "write": true,
+    "min": 0,
+    "max": null,
+    "choices": ["NORMAL", "MODERATE", "HEAVY", "SEVERE"],
+    "ops": ["==", "!="]
+  },
+  "emergency_state": {
+    "kind": "enum",
+    "write": true,
+    "min": 0,
+    "max": null,
+    "choices": ["BLOCKED", "DIVERSION_NEEDED"],
+    "ops": ["==", "!="]
+  },
+  "journey_state": {
+    "kind": "enum",
+    "write": true,
+    "min": 0,
+    "max": null,
+    "choices": ["DELIVERED"],
+    "ops": ["==", "!="]
+  },
+  "demand": {
+    "kind": "enum",
+    "write": true,
+    "min": 0,
+    "max": null,
+    "choices": ["EMPTY"],
+    "ops": ["==", "!="]
+  },
+  "queue_length_b4": {
+    "kind": "int",
+    "write": false,
+    "min": 0,
+    "max": 3,
+    "choices": [],
+    "ops": ["==", "!=", "<", "<=", ">", ">="]
+  },
+  "queue_length_b5": {
+    "kind": "int",
+    "write": false,
+    "min": 0,
+    "max": 4,
+    "choices": [],
+    "ops": ["==", "!=", "<", "<=", ">", ">="]
+  },
+  "queue_length_b6": {
+    "kind": "int",
+    "write": false,
+    "min": 0,
+    "max": 5,
+    "choices": [],
+    "ops": ["==", "!=", "<", "<=", ">", ">="]
+  },
+  "rival_queue_b4": {
+    "kind": "int",
+    "write": false,
+    "min": 0,
+    "max": 3,
+    "choices": [],
+    "ops": ["==", "!=", "<", "<=", ">", ">="]
+  },
+  "rival_queue_b5": {
+    "kind": "int",
+    "write": false,
+    "min": 0,
+    "max": 4,
+    "choices": [],
+    "ops": ["==", "!=", "<", "<=", ">", ">="]
+  },
+  "rival_queue_b6": {
+    "kind": "int",
+    "write": false,
+    "min": 0,
+    "max": 5,
+    "choices": [],
+    "ops": ["==", "!=", "<", "<=", ">", ">="]
+  },
+  "ahead_b4": {
+    "kind": "int",
+    "write": false,
+    "min": 0,
+    "max": 3,
+    "choices": [],
+    "ops": ["==", "!=", "<", "<=", ">", ">="]
+  },
+  "ahead_b5": {
+    "kind": "int",
+    "write": false,
+    "min": 0,
+    "max": 4,
+    "choices": [],
+    "ops": ["==", "!=", "<", "<=", ">", ">="]
+  },
+  "ahead_b6": {
+    "kind": "int",
+    "write": false,
+    "min": 0,
+    "max": 5,
+    "choices": [],
+    "ops": ["==", "!=", "<", "<=", ">", ">="]
+  },
+  "waiting_time_b4": {
+    "kind": "int",
+    "write": false,
+    "min": 0,
+    "max": 3,
+    "choices": [],
+    "ops": ["==", "!=", "<", "<=", ">", ">="]
+  },
+  "waiting_time_b5": {
+    "kind": "int",
+    "write": false,
+    "min": 0,
+    "max": 4,
+    "choices": [],
+    "ops": ["==", "!=", "<", "<=", ">", ">="]
+  },
+  "waiting_time_b6": {
+    "kind": "int",
+    "write": false,
+    "min": 0,
+    "max": 5,
+    "choices": [],
+    "ops": ["==", "!=", "<", "<=", ">", ">="]
+  },
+  "red_age_b4": {
+    "kind": "int",
+    "write": false,
+    "min": 0,
+    "max": 3,
+    "choices": [],
+    "ops": ["==", "!=", "<", "<=", ">", ">="]
+  },
+  "red_age_b5": {
+    "kind": "int",
+    "write": false,
+    "min": 0,
+    "max": 4,
+    "choices": [],
+    "ops": ["==", "!=", "<", "<=", ">", ">="]
+  },
+  "red_age_b6": {
+    "kind": "int",
+    "write": false,
+    "min": 0,
+    "max": 5,
+    "choices": [],
+    "ops": ["==", "!=", "<", "<=", ">", ">="]
+  },
+  "incident_age_b4": {
+    "kind": "int",
+    "write": false,
+    "min": 0,
+    "max": 3,
+    "choices": [],
+    "ops": ["==", "!=", "<", "<=", ">", ">="]
+  },
+  "incident_age_b5": {
+    "kind": "int",
+    "write": false,
+    "min": 0,
+    "max": 4,
+    "choices": [],
+    "ops": ["==", "!=", "<", "<=", ">", ">="]
+  },
+  "incident_age_b6": {
+    "kind": "int",
+    "write": false,
+    "min": 0,
+    "max": 5,
+    "choices": [],
+    "ops": ["==", "!=", "<", "<=", ">", ">="]
+  },
+  "arrivals_b4": {
+    "kind": "int",
+    "write": false,
+    "min": 0,
+    "max": 3,
+    "choices": [],
+    "ops": ["==", "!=", "<", "<=", ">", ">="]
+  },
+  "arrivals_b5": {
+    "kind": "int",
+    "write": false,
+    "min": 0,
+    "max": 4,
+    "choices": [],
+    "ops": ["==", "!=", "<", "<=", ">", ">="]
+  },
+  "arrivals_b6": {
+    "kind": "int",
+    "write": false,
+    "min": 0,
+    "max": 5,
+    "choices": [],
+    "ops": ["==", "!=", "<", "<=", ">", ">="]
+  },
+  "departures_b4": {
+    "kind": "int",
+    "write": false,
+    "min": 0,
+    "max": 3,
+    "choices": [],
+    "ops": ["==", "!=", "<", "<=", ">", ">="]
+  },
+  "departures_b5": {
+    "kind": "int",
+    "write": false,
+    "min": 0,
+    "max": 4,
+    "choices": [],
+    "ops": ["==", "!=", "<", "<=", ">", ">="]
+  },
+  "departures_b6": {
+    "kind": "int",
+    "write": false,
+    "min": 0,
+    "max": 5,
+    "choices": [],
+    "ops": ["==", "!=", "<", "<=", ">", ">="]
+  },
+  "incoming_b4": {
+    "kind": "int",
+    "write": false,
+    "min": 0,
+    "max": 3,
+    "choices": [],
+    "ops": ["==", "!=", "<", "<=", ">", ">="]
+  },
+  "incoming_b5": {
+    "kind": "int",
+    "write": false,
+    "min": 0,
+    "max": 4,
+    "choices": [],
+    "ops": ["==", "!=", "<", "<=", ">", ">="]
+  },
+  "incoming_b6": {
+    "kind": "int",
+    "write": false,
+    "min": 0,
+    "max": 5,
+    "choices": [],
+    "ops": ["==", "!=", "<", "<=", ">", ">="]
+  },
+  "free_slots_b4": {
+    "kind": "int",
+    "write": false,
+    "min": 0,
+    "max": 3,
+    "choices": [],
+    "ops": ["==", "!=", "<", "<=", ">", ">="]
+  },
+  "free_slots_b5": {
+    "kind": "int",
+    "write": false,
+    "min": 0,
+    "max": 4,
+    "choices": [],
+    "ops": ["==", "!=", "<", "<=", ">", ">="]
+  },
+  "free_slots_b6": {
+    "kind": "int",
+    "write": false,
+    "min": 0,
+    "max": 5,
+    "choices": [],
+    "ops": ["==", "!=", "<", "<=", ">", ">="]
+  },
+  "ambulance_eta_b5": {
+    "kind": "int",
+    "write": false,
+    "min": 0,
+    "max": 4,
+    "choices": [],
+    "ops": ["==", "!=", "<", "<=", ">", ">="]
+  },
+  "pressure_b5": {
+    "kind": "int",
+    "write": false,
+    "min": 0,
+    "max": 4,
+    "choices": [],
+    "ops": ["==", "!=", "<", "<=", ">", ">="]
+  },
+  "stress_b5": {
+    "kind": "int",
+    "write": false,
+    "min": 0,
+    "max": 4,
+    "choices": [],
+    "ops": ["==", "!=", "<", "<=", ">", ">="]
+  },
+  "constraint_b5": {
+    "kind": "int",
+    "write": false,
+    "min": 0,
+    "max": 4,
+    "choices": [],
+    "ops": ["==", "!=", "<", "<=", ">", ">="]
+  },
+  "debt_b5": {
+    "kind": "int",
+    "write": false,
+    "min": 0,
+    "max": 4,
+    "choices": [],
+    "ops": ["==", "!=", "<", "<=", ">", ">="]
+  }
+}

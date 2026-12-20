@@ -3,7 +3,7 @@ from collections.abc import Mapping
 from ..knowledge.bands import BANDS, band, base
 from ..knowledge.contracts import Revision, Value
 from ..knowledge.errors import KnowledgeError, check
-from ..knowledge.registry import OBSERVED, validate_value
+from ..knowledge.registry import FACTS, OBSERVED, validate_value
 from .contracts import Scope, Snapshot
 from .provenance import Fact
 
@@ -19,6 +19,7 @@ class Blackboard:
         *,
         ambulance_id: str | None = None,
         event_ids: Mapping[str, str] | None = None,
+        passed_has_next: bool | None = None,
     ) -> None:
         check(
             isinstance(scope, Scope) and isinstance(knowledge, Revision), "INVALID_FACT_SCOPE"
@@ -68,6 +69,29 @@ class Blackboard:
                     identity,
                 )
             )
+        self._passed_route: Fact | None = None
+        pulse = self._facts.get("ambulance_passed")
+        route = self._facts.get("has_next")
+        if passed_has_next is not None:
+            validate_value("has_next", passed_has_next)
+            if pulse is None or pulse.value is not True or not pulse.ambulance_id:
+                raise KnowledgeError("INVALID_FACT_SCOPE", "passed_has_next")
+            if route and route.ambulance_id == pulse.ambulance_id:
+                check(route.value == passed_has_next, "INVALID_FACT_SCOPE", "passed_has_next")
+            self._passed_route = Fact(
+                scope,
+                knowledge.revision,
+                "has_next",
+                passed_has_next,
+                "sensor",
+                pulse.ambulance_id,
+                (),
+                pulse.ambulance_id,
+            )
+        elif (
+            pulse and pulse.value is True and route and route.ambulance_id == pulse.ambulance_id
+        ):
+            self._passed_route = route
         now = self.view()
         queue, wait, vehicles = (
             now.value("queue_length"),
@@ -115,8 +139,9 @@ class Blackboard:
             name,
         )
         evidence = tuple(supports)
+        scoped = self.view().for_rule(rule, self._facts)
         for fact in evidence:
-            if not isinstance(fact, Fact) or self._facts.get(fact.name) is not fact:
+            if not isinstance(fact, Fact) or scoped.get(fact.name) is not fact:
                 raise KnowledgeError("INVALID_FACT_SCOPE", "supports")
         required = {c.fact for c in rule.conditions}
         supplied = {f.name for f in evidence}
@@ -144,8 +169,35 @@ class Blackboard:
         self._put(record)
         return True
 
+    def complete_output(self, name: str) -> None:
+        """Install only approved defaults after all writers for this field settle."""
+        check(not self._sealed, "SNAPSHOT_FROZEN")
+        if name in self._facts:
+            return
+        default: Value
+        if name == "congestion":
+            q = self.view().value("queue_length")
+            count = q if isinstance(q, int) else 0
+            default = "HEAVY" if count >= 10 else "MODERATE" if count >= 5 else "NORMAL"
+        elif name == "road_status":
+            default = "OPEN"
+        elif name == "entry":
+            default = "NORMAL"
+        elif name in FACTS and FACTS[name].writable and FACTS[name].kind == "bool":
+            default = False
+        else:
+            return
+        validate_value(name, default, write=True)
+        self._put(
+            Fact(
+                self._scope, self._revision.revision, name, default, "default", "producer stage"
+            )
+        )
+
     def view(self) -> Snapshot:
-        return Snapshot(self._scope, self._revision, tuple(self._facts.values()))
+        return Snapshot(
+            self._scope, self._revision, tuple(self._facts.values()), self._passed_route
+        )
 
     def freeze(self) -> Snapshot:
         self._sealed = True

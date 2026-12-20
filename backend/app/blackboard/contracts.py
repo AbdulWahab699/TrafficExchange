@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 from math import isfinite
 
-from ..knowledge.contracts import Revision, Value
+from ..knowledge.contracts import Revision, Rule, Value
 from ..knowledge.errors import check
 from .provenance import Fact
 
@@ -34,6 +34,20 @@ class Snapshot:
     scope: Scope
     knowledge: Revision
     facts: tuple[Fact, ...]
+    passed_route: Fact | None = None
+
+    def for_rule(self, rule: Rule, facts: dict[str, Fact]) -> dict[str, Fact]:
+        """A passage rule reads the route of the passing ambulance only."""
+        if not any(c.fact == "ambulance_passed" for c in rule.conditions):
+            return facts
+        pulse = facts.get("ambulance_passed")
+        if pulse is None or pulse.value is not True:
+            return facts
+        scoped = facts.copy()
+        scoped.pop("has_next", None)
+        if self.passed_route is not None:
+            scoped["has_next"] = self.passed_route
+        return scoped
 
     def get(self, name: str) -> Fact | None:
         return next((f for f in self.facts if f.name == name), None)

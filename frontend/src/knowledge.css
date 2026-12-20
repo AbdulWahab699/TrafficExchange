@@ -1,0 +1,539 @@
+.kb {
+  --line: #e4e4e1;
+  --peach: #ffe5d6;
+  --mono: "Consolas", "Liberation Mono", monospace;
+}
+.sheet {
+  position: absolute;
+  left: 75rem;
+  right: 37.45%;
+  top: 12rem;
+  bottom: 11rem;
+  background: var(--paper);
+  border-radius: 23rem;
+  pointer-events: none;
+}
+.sheet:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -63rem;
+  width: 100rem;
+  height: calc(100% - 230rem);
+  background: var(--paper);
+  border-radius: 23rem 0 0 23rem;
+}
+.sheet:after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 300rem;
+  height: 48rem;
+  background: #090909;
+  border-radius: 0 0 20rem 20rem;
+}
+.sheet div:first-child,
+.sheet div:last-child {
+  position: absolute;
+  width: 21rem;
+  height: 21rem;
+  top: 0;
+  left: 300rem;
+  border-radius: 0;
+  box-shadow: -7rem -7rem #090909;
+}
+.sheet div:last-child {
+  left: -21rem;
+  transform: scaleX(-1);
+}
+.sheet div:first-child:after {
+  content: "";
+  position: absolute;
+  left: -321rem;
+  top: calc(100dvh - 253rem);
+  width: 21rem;
+  height: 21rem;
+  border-radius: 0;
+  box-shadow: 7rem -7rem var(--paper);
+}
+.kb .logo {
+  background: white;
+}
+.khead {
+  position: absolute;
+  left: 95rem;
+  top: 36rem;
+  transform: translateY(-50%);
+  display: flex;
+  gap: 6rem;
+  align-items: center;
+  color: #fff;
+}
+.khead button {
+  border-radius: 30rem;
+  height: 26rem;
+  padding: 0 14rem;
+  font-size: 9.3rem;
+}
+.kb button:disabled:not(nav button, .save) {
+  cursor: default;
+}
+.catalog {
+  position: absolute;
+  left: 75rem;
+  top: 75.5rem;
+  bottom: 11rem;
+  right: 37.45%;
+  font-size: 10rem;
+}
+.tabs,
+.filters,
+.pager,
+.props,
+.term,
+.kb footer,
+.editor header {
+  display: flex;
+  align-items: center;
+}
+.tabs,
+.filters,
+.pager,
+.knotice {
+  margin: 0 15rem;
+}
+.tabs,
+.filters,
+.props {
+  gap: 6rem;
+}
+.tabs button,
+.pick,
+.priority,
+.filters input {
+  background: white;
+  border-radius: 30rem;
+  box-shadow: inset 0 0 0 0.65rem #222;
+  letter-spacing: -0.17rem;
+  font-size: 9.2rem;
+}
+.tabs button {
+  padding: 0 9.5rem;
+  height: 20.5rem;
+  white-space: nowrap;
+}
+.tabs button[aria-pressed="true"],
+.kb .save,
+.kb .confirm {
+  background: #111;
+  color: #fff;
+}
+.filters {
+  height: 27.5rem;
+  margin-top: 10.5rem;
+  margin-bottom: 11rem;
+}
+.filters input {
+  min-width: 0;
+  flex: 1;
+  padding: 0 12rem;
+  height: 100%;
+}
+.kb input::placeholder {
+  color: #686866;
+}
+.pick,
+.priority {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  justify-content: center;
+  gap: 6rem;
+  min-width: 0;
+  height: 100%;
+  padding: 0 12rem;
+  white-space: nowrap;
+}
+.pick:focus-within,
+.kb input:focus-visible {
+  outline: 2rem solid var(--orange);
+}
+.pick select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+}
+.pick:has(select:disabled) select {
+  cursor: default;
+}
+.pick svg {
+  width: 7rem;
+  height: 7rem;
+  fill: currentColor;
+}
+.columns,
+.cells {
+  display: grid;
+  grid-template-columns: 8.25% minmax(0, 1fr) 20% 8.2% 7%;
+  align-items: center;
+  text-align: left;
+  width: 100%;
+  padding: 0 15rem;
+}
+.columns {
+  height: 30rem;
+  color: #676765;
+  text-transform: uppercase;
+  font: 8.1rem var(--mono);
+  letter-spacing: 0.1rem;
+  border-bottom: 1rem solid var(--line);
+}
+.tablebody {
+  height: calc(100% - 183.5rem);
+  min-height: 342rem;
+}
+.krow {
+  height: 11.1111%;
+  position: relative;
+  border-bottom: 1rem solid var(--line);
+}
+.krow[data-active="true"] {
+  background: var(--peach);
+}
+.krow:not([data-active="true"]):hover {
+  background: #ecece7;
+}
+.cells {
+  height: 100%;
+  font-size: 10rem;
+  letter-spacing: -0.19rem;
+}
+.cells span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-right: 7rem;
+}
+.cells b,
+.cells time,
+.pager {
+  font-family: var(--mono);
+}
+.cells b {
+  font-weight: 700;
+}
+.cells time {
+  font-size: 9.8rem;
+}
+.ktoggle {
+  background: #d6d6d3;
+  width: 27rem;
+  height: 15rem;
+  flex: none;
+  border-radius: 20rem;
+  justify-content: start;
+  padding: 2rem;
+}
+.ktoggle span {
+  display: block;
+  width: 11rem;
+  height: 11rem;
+  border-radius: 50%;
+  background: white;
+}
+.ktoggle[aria-checked="true"] {
+  background: #111;
+  justify-content: end;
+}
+.ktoggle[aria-checked="true"] span {
+  background: var(--orange);
+}
+.krow .ktoggle {
+  position: absolute;
+  right: calc(7% + 13rem - 27rem);
+  top: 50%;
+  transform: translateY(-50%);
+}
+.pager {
+  height: 32rem;
+  gap: 1rem;
+  color: #525250;
+  font-size: 9rem;
+}
+.pager span:first-child {
+  margin-right: auto;
+}
+.pager button {
+  min-width: 10rem;
+  height: 24rem;
+  padding: 0 1rem;
+}
+.pager button[aria-current] {
+  font-weight: 700;
+  color: black;
+}
+.pager button svg {
+  width: 8rem;
+}
+.tablebody p,
+.knotice {
+  padding-top: 10rem;
+  text-align: center;
+}
+.knotice {
+  color: #a83100;
+}
+.knotice button {
+  text-decoration: underline;
+}
+.editor {
+  position: absolute;
+  left: 63.55%;
+  right: 11rem;
+  top: 12rem;
+  bottom: 11rem;
+  border-radius: 23rem;
+  background: white;
+  padding: 21rem 22.5rem 19rem;
+  display: flex;
+  flex-direction: column;
+  gap: 13rem;
+}
+.editor.empty {
+  align-items: center;
+  justify-content: center;
+  color: #555;
+}
+.editor header {
+  justify-content: space-between;
+}
+.editor header h2 {
+  font: 400 19rem Space;
+  letter-spacing: -0.6rem;
+  -webkit-text-stroke: 0.35rem;
+}
+.editor header button {
+  width: 36rem;
+  height: 36rem;
+  border-radius: 50%;
+  border: 1rem solid var(--line);
+}
+.editor fieldset {
+  overflow: auto;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  margin: 0 -3rem;
+  padding: 0 3rem 3rem;
+  scrollbar-width: thin;
+}
+.editor .rname,
+.term .pick,
+.term .num,
+.term > span {
+  height: 27rem;
+  border: 1rem solid var(--line);
+  padding: 0 9rem;
+  border-radius: 10rem;
+  background: #fff;
+  box-shadow: none;
+  font-size: 10rem;
+}
+.editor .rname {
+  display: block;
+  width: 100%;
+  padding: 0 10rem;
+}
+.props {
+  margin-top: 7rem;
+  height: 22rem;
+  gap: 6rem;
+  font-size: 9.3rem;
+}
+.props .pick,
+.priority {
+  padding: 0 9rem;
+  gap: 4rem;
+}
+.props span:first-of-type {
+  margin-left: auto;
+}
+.priority input {
+  width: 17rem;
+}
+.kb input[type="number"] {
+  appearance: textfield;
+}
+.kb input::-webkit-inner-spin-button,
+.kb input::-webkit-outer-spin-button {
+  appearance: none;
+}
+.lines {
+  padding-left: 13rem;
+  border-left: 2rem solid #151515;
+  margin-top: 15rem;
+}
+.lines strong {
+  display: inline-flex;
+  align-items: center;
+  background: #111;
+  color: white;
+  height: 17rem;
+  padding: 0 8rem;
+  border-radius: 20rem;
+  font: 700 8rem var(--mono);
+}
+.lines.then {
+  border-color: var(--orange);
+}
+.then strong {
+  color: #111;
+  background: var(--orange);
+}
+.term {
+  gap: 6rem;
+  margin: 5rem 0 7rem;
+  flex-wrap: wrap;
+}
+.term .pick,
+.term .num,
+.term > span,
+.editor pre {
+  font-family: var(--mono);
+  letter-spacing: -0.16rem;
+}
+.term > span,
+.term .num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.term .num {
+  padding: 0 4rem;
+  max-width: 110rem;
+}
+.term button svg {
+  width: 12rem;
+}
+.lines > div > .pick,
+.lines .add {
+  height: 21rem;
+  font-size: 8.7rem;
+}
+.lines > div > .pick {
+  background: #ebebe7;
+  padding: 0 9rem;
+}
+.lines .add {
+  border: 1rem dashed #888;
+  border-radius: 20rem;
+  padding: 0 9rem;
+}
+.editor pre {
+  border-radius: 16rem;
+  margin: 16rem 0 10rem;
+  padding: 12rem 14rem;
+  background: #101010;
+  color: white;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 9rem;
+  line-height: 15.5rem;
+}
+.editor p {
+  font-size: 10rem;
+  line-height: 14rem;
+}
+.valid span {
+  color: #078951;
+}
+.checking {
+  color: #777;
+}
+.invalid {
+  color: #bd3000;
+}
+.kb footer {
+  gap: 8rem;
+}
+.kb footer button {
+  height: 36rem;
+  padding: 0 17rem;
+  border-radius: 23rem;
+  border: 1rem solid #888;
+}
+.kb footer .remove {
+  margin-left: auto;
+  color: #d92121;
+  border-color: #ff7474;
+}
+.kb footer .save,
+.kb footer .confirm {
+  border: none;
+}
+.kb dialog footer {
+  margin-top: 24rem;
+  justify-content: end;
+}
+.kb dialog h2 {
+  font-size: 17rem;
+}
+@media (min-aspect-ratio: 1.8) {
+  .kb {
+    --kbscale: 1;
+  }
+  .tablebody {
+    height: calc(100% - 182rem);
+  }
+}
+.sheet div:first-child,
+.sheet div:last-child {
+  box-shadow: none;
+  background: radial-gradient(
+    circle at 100% 100%,
+    transparent 20.5rem,
+    #090909 21rem
+  );
+}
+.sheet div:first-child:after {
+  box-shadow: none;
+  background: radial-gradient(
+    circle at 0% 100%,
+    transparent 20.5rem,
+    var(--paper) 21rem
+  );
+}
+.khead h1 {
+  font-size: 16.9rem;
+}
+.tabs button {
+  padding: 0 10.6rem;
+}
+.kb .props .pick {
+  padding: 0 11rem;
+}
+.lines > div > .pick {
+  margin-bottom: 3rem;
+}
+.cells,
+.editor .rname {
+  letter-spacing: -0.05rem;
+}
+.kb footer button {
+  padding: 0 18rem;
+}
+.kb .term > button {
+  opacity: 0;
+}
+.kb .term:hover > button,
+.kb .term:focus-within > button {
+  opacity: 1;
+}
+@media (hover: none) {
+  .kb .term > button {
+    opacity: 1;
+  }
+}
