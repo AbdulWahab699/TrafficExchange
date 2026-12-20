@@ -16,10 +16,10 @@
 .sheet:before {
   content: "";
   position: absolute;
-  top: 0;
+  top: 63rem;
   left: -63rem;
   width: 100rem;
-  height: calc(100% - 230rem);
+  height: calc(100% - 293rem);
   background: var(--paper);
   border-radius: 23rem 0 0 23rem;
 }
@@ -29,12 +29,11 @@
   top: 0;
   left: 0;
   width: 300rem;
-  height: 48rem;
+  height: 63rem;
   background: #090909;
-  border-radius: 0 0 20rem 20rem;
+  border-radius: 0 0 20rem 0;
 }
-.sheet div:first-child,
-.sheet div:last-child {
+.sheet div:first-child {
   position: absolute;
   width: 21rem;
   height: 21rem;
@@ -44,8 +43,7 @@
   box-shadow: -7rem -7rem #090909;
 }
 .sheet div:last-child {
-  left: -21rem;
-  transform: scaleX(-1);
+  display: none;
 }
 .sheet div:first-child:after {
   content: "";
@@ -82,7 +80,7 @@
 .catalog {
   position: absolute;
   left: 75rem;
-  top: 75.5rem;
+  top: 89rem;
   bottom: 11rem;
   right: 37.45%;
   font-size: 10rem;
@@ -489,8 +487,7 @@
     height: calc(100% - 182rem);
   }
 }
-.sheet div:first-child,
-.sheet div:last-child {
+.sheet div:first-child {
   box-shadow: none;
   background: radial-gradient(
     circle at 100% 100%,
